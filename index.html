@@ -262,26 +262,22 @@ dialog.lightbox .close{position:fixed;top:16px;right:16px;width:46px;height:46px
 .route{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:16px;padding:22px 24px;margin:22px 0}
 .route b{display:block;font-family:var(--serif);font-size:22px;margin-bottom:6px}
 
-/* ====== ЗАЯВКА ====== */
-.form-sec{background:var(--bg)}
-.form-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(26px,4.5vw,56px);box-shadow:0 30px 70px -40px rgba(60,40,10,.35)}
-@media (max-width:900px){.form-card{grid-template-columns:1fr}}
-.form-intro h2{font-size:clamp(34px,4.4vw,50px)}
-.form-intro .contacts{margin-top:26px;display:grid;gap:8px;font-size:15px}
-.form-intro .contacts a{text-decoration:none;font-weight:600}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form .full{grid-column:1/-1}
-@media (max-width:640px){.form{grid-template-columns:1fr}}
-label.f{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.f input,.f select,.f textarea{width:100%;font:500 16px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;transition:border-color .2s,box-shadow .2s}
-.f textarea{min-height:110px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
-.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-msg{padding:14px 16px;border-radius:12px;font-weight:600;display:none}
-.form-msg.ok{display:block;background:#E7F2DD;color:#2E5418}
-.form-msg.err{display:block;background:#FBE4DF;color:#8A2A16}
+/* ====== СВЯЗАТЬСЯ ====== */
+.contact-sec{background:var(--bg)}
+.contact-card{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(26px,4.5vw,56px);box-shadow:0 30px 70px -40px rgba(60,40,10,.35)}
+@media (max-width:900px){.contact-card{grid-template-columns:1fr}}
+.contact-intro h2{font-size:clamp(34px,4.4vw,50px)}
+.contact-intro p:last-child{margin-bottom:0}
+.links-list{display:grid;gap:12px}
+.clink{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.clink:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 16px 30px -20px rgba(60,40,10,.5)}
+.clink b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+.clink small{display:block;color:var(--muted);font-size:14px;margin-top:2px;word-break:break-word}
+.clink .arr{flex:none;width:18px;height:1.5px;background:currentColor;position:relative;color:var(--accent)}
+.clink .arr::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.clink.main{border-color:transparent;color:#fff;background:var(--accent)}
+html[data-section="school"] .clink.main{background:var(--gold-grad);color:#2A1B05}
+.clink.main small,.clink.main .arr{color:inherit;opacity:.8}
 
 /* Подвал */
 footer{background:var(--night);color:#E9DFC9;padding:64px 0 32px;transition:background var(--t)}
@@ -317,7 +313,7 @@ footer a:hover{text-decoration:underline}
       <button type="button" data-go="base" aria-pressed="false">Усадьба «Белый Яр»</button>
     </div>
     <nav class="links" id="navLinks"></nav>
-    <a class="btn small" href="#zayavka">Оставить заявку</a>
+    <a class="btn small" href="#svyaz">Связаться</a>
   </div>
 </header>
 
@@ -337,7 +333,7 @@ footer a:hover{text-decoration:underline}
         <p class="lead" data-bind="school.heroText"></p>
         <div class="btns">
           <a class="btn" href="#s-events">Ближайшие мероприятия <span class="arr"></span></a>
-          <a class="btn ghost" href="#zayavka">Записаться</a>
+          <a class="btn ghost" href="#svyaz">Связаться</a>
         </div>
         <a class="scroll-cue" href="#s-about" aria-label="Листать вниз"></a>
       </div>
@@ -450,7 +446,7 @@ footer a:hover{text-decoration:underline}
         <h1 data-bind="base.name"></h1>
         <p class="lead" data-bind="base.heroText"></p>
         <div class="btns">
-          <a class="btn" href="#zayavka">Оставить заявку <span class="arr"></span></a>
+          <a class="btn" href="#svyaz">Связаться <span class="arr"></span></a>
           <a class="btn ghost" href="#b-route">Как добраться</a>
         </div>
       </div>
@@ -517,43 +513,16 @@ footer a:hover{text-decoration:underline}
     </section>
   </div>
 
-  <!-- ===================== ЗАЯВКА (общая) ===================== -->
-  <section class="section form-sec" id="zayavka">
+  <!-- ===================== СВЯЗАТЬСЯ (общий блок) ===================== -->
+  <section class="section contact-sec" id="svyaz">
     <div class="wrap">
-      <div class="form-card reveal">
-        <div class="form-intro">
+      <div class="contact-card reveal">
+        <div class="contact-intro">
           <div class="orn left"><i></i></div>
-          <h2>Оставить заявку</h2>
-          <p class="lead">Напишите, что вас интересует, — мы свяжемся с вами и ответим на вопросы.</p>
-          <div class="contacts" id="formContacts"></div>
+          <h2>Связаться с нами</h2>
+          <p class="lead">Напишите нам в Telegram или ВКонтакте — расскажем о мероприятиях, обучении и проживании в усадьбе, ответим на вопросы.</p>
         </div>
-        <form class="form" id="leadForm" novalidate>
-          <label class="f">Как к вам обращаться *
-            <input name="name" required maxlength="100" autocomplete="name">
-          </label>
-          <label class="f">Телефон, Telegram или WhatsApp *
-            <input name="contact" required maxlength="100" autocomplete="tel">
-          </label>
-          <label class="f full">Что вас интересует
-            <select name="interest" id="interest"></select>
-          </label>
-          <label class="f">Желаемые даты
-            <input name="dates" maxlength="100" placeholder="например, 10–14 мая">
-          </label>
-          <label class="f">Сколько человек
-            <input name="people" inputmode="numeric" maxlength="20">
-          </label>
-          <label class="f full">Комментарий
-            <textarea name="comment" maxlength="2000"></textarea>
-          </label>
-          <div class="hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <label class="consent full">
-            <input type="checkbox" name="consent" required>
-            <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="/politika" target="_blank">политикой конфиденциальности</a></span>
-          </label>
-          <div class="full form-msg" id="formMsg" role="status"></div>
-          <div class="full"><button class="btn" type="submit" id="formBtn">Отправить заявку</button></div>
-        </form>
+        <div class="links-list" id="contactLinks"></div>
       </div>
     </div>
   </section>
@@ -575,13 +544,12 @@ footer a:hover{text-decoration:underline}
         <ul>
           <li><a href="/" data-go="school">Школа «Кладовест»</a></li>
           <li><a href="/baza" data-go="base">Усадьба «Белый Яр»</a></li>
-          <li><a href="#zayavka">Оставить заявку</a></li>
+          <li><a href="#svyaz">Связаться</a></li>
         </ul>
       </div>
     </div>
     <div class="copy">
       <span>© <span id="year"></span> Кладовест</span>
-      <a href="/politika">Политика конфиденциальности</a>
     </div>
   </div>
 </footer>
@@ -606,6 +574,10 @@ footer a:hover{text-decoration:underline}
   function get(path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, C); }
   function paras(t) { return String(t || '').split(/\n\s*\n/).filter(Boolean).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
   function safeUrl(u) { return /^(https?:\/\/|\/)/i.test(u || '') ? u : ''; }
+  function signupUrl() {
+    var c = C.contacts || {};
+    return safeUrl(c.telegram) || safeUrl(c.vkGroup) || '#svyaz';
+  }
   function pad(i) { return (i < 9 ? '0' : '') + (i + 1); }
 
   /* ---------- Переключение разделов ---------- */
@@ -638,8 +610,6 @@ footer a:hover{text-decoration:underline}
     if (meta) meta.content = name === 'base' ? '#F8F7F1' : '#0A1230';
     var path = name === 'base' ? '/baza' : '/';
     if (opts.push && location.pathname !== path) history.pushState({ s: name }, '', path);
-    var sel = $('#interest');
-    if (sel && !sel.dataset.touched) sel.value = name === 'base' ? 'Проживание и отдых в усадьбе' : 'Обучение в школе';
     movePill();
     observeReveal();
   }
@@ -715,7 +685,7 @@ footer a:hover{text-decoration:underline}
         '<div><div class="meta"><span class="tag">' + (ev.sample ? 'Пример' : fmt) + '</span>' +
         (ev.place ? '<span>' + esc(ev.place) + '</span>' : '') + (ev.price ? '<span>' + esc(ev.price) + '</span>' : '') + '</div>' +
         '<h3>' + esc(ev.title) + '</h3><p>' + esc(ev.description) + '</p></div>' +
-        '<div><button class="btn small" type="button" data-signup="' + esc(ev.title) + '">Записаться</button></div>' +
+        '<div><a class="btn small" href="' + esc(signupUrl()) + '"' + (signupUrl() !== '#svyaz' ? ' target="_blank" rel="noopener"' : '') + '>Записаться</a></div>' +
         '</article>';
     }).join('') : '<div class="empty">Скоро здесь появятся новые мероприятия. Чтобы не пропустить — подписывайтесь на наш Telegram.</div>';
 
@@ -738,14 +708,6 @@ footer a:hover{text-decoration:underline}
     $('#mapLink').href = 'https://yandex.ru/maps/?text=' + q;
     $('#mapBox').innerHTML = '<iframe loading="lazy" title="Карта" src="https://yandex.ru/map-widget/v1/?text=' + q + '&z=12"></iframe>';
 
-    var opts = ['Проживание и отдых в усадьбе', 'Аренда усадьбы под мероприятие', 'Обучение в школе']
-      .concat(evs.filter(function (e) { return !e.sample; }).map(function (e) { return 'Мероприятие: ' + e.title; }))
-      .concat(['Другое']);
-    var sel = $('#interest');
-    var cur = sel.value;
-    sel.innerHTML = opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('');
-    if (cur && opts.indexOf(cur) >= 0) sel.value = cur;
-
     var c = C.contacts || {};
     var items = [];
     if (c.phone) items.push('<a href="tel:' + esc(c.phone.replace(/[^+\d]/g, '')) + '">' + esc(c.phone) + '</a>');
@@ -754,23 +716,20 @@ footer a:hover{text-decoration:underline}
     if (safeUrl(c.vkGroup)) items.push('<a href="' + esc(c.vkGroup) + '" target="_blank" rel="noopener">Группа ВКонтакте</a>');
     if (safeUrl(c.vkPersonal)) items.push('<a href="' + esc(c.vkPersonal) + '" target="_blank" rel="noopener">Страница ВКонтакте «Белый Яр»</a>');
     $('#footContacts').innerHTML = items.map(function (i) { return '<li>' + i + '</li>'; }).join('');
-    $('#formContacts').innerHTML = items.slice(0, 3).join('');
+
+    var cards = [];
+    function card(href, title, sub, main, ext) {
+      cards.push('<a class="clink' + (main ? ' main' : '') + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span><span class="arr"></span></a>');
+    }
+    if (safeUrl(c.telegram)) card(c.telegram, 'Telegram', c.telegramLabel || 'Наша группа в Telegram', true, true);
+    if (safeUrl(c.vkGroup)) card(c.vkGroup, 'ВКонтакте', 'Группа школы «Кладовест»', !safeUrl(c.telegram), true);
+    if (safeUrl(c.vkPersonal)) card(c.vkPersonal, 'ВКонтакте «Белый Яр»', 'Страница усадьбы', false, true);
+    if (c.phone) card('tel:' + c.phone.replace(/[^+\d]/g, ''), 'Позвонить', c.phone, false, false);
+    if (c.email) card('mailto:' + c.email, 'Почта', c.email, false, false);
+    $('#contactLinks').innerHTML = cards.join('');
 
     observeReveal();
   }
-
-  /* ---------- Запись на мероприятие ---------- */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-signup]');
-    if (!b) return;
-    var sel = $('#interest');
-    var val = 'Мероприятие: ' + b.dataset.signup;
-    if (!Array.prototype.some.call(sel.options, function (o) { return o.value === val; })) val = 'Обучение в школе';
-    sel.value = val; sel.dataset.touched = '1';
-    $('#zayavka').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(function () { $('#leadForm [name="name"]').focus({ preventScroll: true }); }, 600);
-  });
-  $('#interest').addEventListener('change', function () { this.dataset.touched = '1'; });
 
   /* ---------- Галерея: просмотр ---------- */
   var lb = $('#lightbox');
@@ -782,32 +741,6 @@ footer a:hover{text-decoration:underline}
     if (lb.showModal) lb.showModal();
   });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.close')) lb.close(); });
-
-  /* ---------- Форма заявки ---------- */
-  var form = $('#leadForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = $('#formMsg'), btn = $('#formBtn');
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data.consent = form.consent.checked;
-    msg.className = 'full form-msg';
-    if (!data.name || !data.contact) { msg.textContent = 'Пожалуйста, укажите имя и контакт для связи.'; msg.className += ' err'; return; }
-    if (!data.consent) { msg.textContent = 'Нужно согласие на обработку персональных данных.'; msg.className += ' err'; return; }
-    btn.disabled = true; btn.textContent = 'Отправляем...';
-    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка'); return j; }); })
-      .then(function () {
-        form.reset();
-        msg.textContent = 'Спасибо! Заявка отправлена, мы скоро с вами свяжемся.';
-        msg.className += ' ok';
-      })
-      .catch(function (err) {
-        msg.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Не удалось отправить. Напишите нам напрямую — контакты рядом с формой.';
-        msg.className += ' err';
-      })
-      .then(function () { btn.disabled = false; btn.textContent = 'Отправить заявку'; });
-  });
 
   /* ---------- Появление блоков ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {

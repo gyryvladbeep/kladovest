@@ -2,8 +2,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/baza", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/politika", "destination": "/politika.html" }
+    { "source": "/admin", "destination": "/admin.html" }
   ],
   "headers": [
     {

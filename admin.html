@@ -102,7 +102,6 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       <button data-tab="base">Усадьба</button>
       <button data-tab="photos">Фотографии</button>
       <button data-tab="contacts">Контакты</button>
-      <button data-tab="leads">Заявки</button>
     </nav>
   </header>
   <main id="main"></main>
@@ -294,24 +293,12 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         '</div>';
     } else if (tab === 'contacts') {
       m.innerHTML = '<div class="panel">' +
-        box('Контакты', 'Показываются внизу сайта.',
+        box('Контакты', 'Кнопки в блоке «Связаться с нами» и внизу сайта. Пустое поле — кнопка не показывается.',
           '<div class="row">' + field('Телефон', 'contacts.phone', { ph: '+7 ...' }) + field('Почта', 'contacts.email') + '</div>' +
           '<div class="row">' + field('Ссылка на Telegram', 'contacts.telegram') + field('Подпись к Telegram', 'contacts.telegramLabel') + '</div>' +
-          '<div class="row">' + field('Группа ВКонтакте', 'contacts.vkGroup') + field('Страница ВКонтакте', 'contacts.vkPersonal') + '</div>') +
-        box('Для политики конфиденциальности', 'Эти данные подставляются в страницу «Политика конфиденциальности».',
-          '<div class="row">' + field('ФИО или название организации владельца сайта', 'legal.owner') + field('Почта для запросов по персональным данным', 'legal.email') + '</div>') +
+          '<div class="row">' + field('Группа ВКонтакте', 'contacts.vkGroup') + field('Страница ВКонтакте', 'contacts.vkPersonal') + '</div>' +
+          '<p class="hint">Кнопка «Записаться» у мероприятий ведёт в Telegram, а если его нет — в группу ВКонтакте.</p>') +
         '</div>';
-    } else if (tab === 'leads') {
-      m.innerHTML = '<div class="panel"><div class="box"><h2>Заявки с сайта</h2><p class="hint">Последние 500 заявок. Новые сверху.</p><div id="leads" style="display:grid;gap:12px"><p class="hint">Загружаем...</p></div></div></div>';
-      api('/api/leads').then(function (j) {
-        var L = j.leads || [];
-        $('#leads').innerHTML = L.length ? L.map(function (l) {
-          var when = l.createdAt ? new Date(l.createdAt).toLocaleString('ru-RU') : '';
-          var rows = [['Имя', l.name], ['Контакт', l.contact], ['Интересует', l.interest], ['Даты', l.dates], ['Человек', l.people], ['Комментарий', l.comment]]
-            .filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
-          return '<div class="lead"><div class="when">' + esc(when) + '</div><dl>' + rows + '</dl></div>';
-        }).join('') : '<p class="hint">Заявок пока нет.</p>';
-      }).catch(function (err) { $('#leads').innerHTML = '<p class="hint" style="color:var(--err)">' + esc(err.message) + '</p>'; });
     }
   }
 
