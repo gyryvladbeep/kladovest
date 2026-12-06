@@ -230,10 +230,14 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       return '<div class="item"><div class="item-head"><input data-path="' + list + '.' + i + '" value="' + esc(s) + '" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px">' + itemTools(list, i, arr.length) + '</div></div>';
     }).join('') + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'""\'>' + esc(addLabel) + '</button></div>';
   }
+  function thumb(u) { return /^\/assets\/baza\/[^/]+\.webp$/.test(u || '') && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
   function photoList(list, title, hint) {
+    return box(title, hint, photoGrid(list));
+  }
+  function photoGrid(list) {
     var arr = getPath(list) || [];
     var html = '<div class="photos">' + arr.map(function (p, i) {
-      return '<div class="photo"><img src="' + esc(p.url) + '" alt="" loading="lazy"><div class="in">' +
+      return '<div class="photo"><img src="' + esc(thumb(p.url)) + '" alt="" loading="lazy"><div class="in">' +
         '<input data-path="' + list + '.' + i + '.caption" value="' + esc(p.caption || '') + '" placeholder="Подпись (необязательно)">' +
         '<div class="tools">' +
         '<button class="btn ghost small" type="button" data-move="' + list + '" data-i="' + i + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>&larr;</button>' +
@@ -242,7 +246,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         '</div></div></div>';
     }).join('') + '</div>';
     if (!arr.length) html = '<p class="hint">Пока нет фотографий.</p>';
-    return box(title, hint, html + '<div><label class="btn upload">Добавить фото<input type="file" accept="image/*" multiple data-upload="' + list + '"></label> <span class="hint" data-progress="' + list + '"></span></div>');
+    return html + '<div><label class="btn upload">Добавить фото<input type="file" accept="image/*" multiple data-upload="' + list + '"></label> <span class="hint" data-progress="' + list + '"></span></div>';
   }
 
   /* ---------- Вкладки: содержимое ---------- */
@@ -272,11 +276,15 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         eventsList()) + '</div>';
     } else if (tab === 'base') {
       m.innerHTML = '<div class="panel">' +
-        box('Первый экран', 'Фоном первого экрана становится первая фотография из галереи усадьбы.',
+        box('Первый экран', 'На компьютере фоном идёт видео об усадьбе, на телефоне и пока видео загружается — это фото.',
           '<div class="row">' + field('Название', 'base.name') + field('Подзаголовок', 'base.subtitle') + '</div>' +
-          field('Статус (плашка над названием)', 'base.status') + field('Короткое описание', 'base.heroText', { area: true })) +
+          field('Статус (плашка над названием)', 'base.status') + field('Короткое описание', 'base.heroText', { area: true }) + heroPhoto()) +
         box('О месте', 'Пустая строка между абзацами делает новый абзац.',
           field('Заголовок', 'base.aboutTitle') + field('Текст', 'base.aboutText', { area: true, tall: true })) +
+        box('Где жить', 'Карточки домиков. Нажатие на фото на сайте открывает весь альбом.',
+          field('Заголовок блока', 'base.stayTitle') + albumList('base.stay', 'Домик', 'Добавить домик')) +
+        box('Пространство усадьбы', 'Зал, баня, беседки, поляна и другие места.',
+          field('Заголовок блока', 'base.spacesTitle') + albumList('base.spaces', 'Место', 'Добавить место')) +
         box('Сезон и стоимость', '', field('Сезон', 'base.season', { area: true }) + field('Стоимость', 'base.prices', { area: true })) +
         box('Зачем приезжают', '', cardList('base.purposes', 'Пункт', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить пункт', { title: '', text: '' })) +
         box('Как добраться', '',
@@ -287,7 +295,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       C.photos = C.photos || {};
       C.photos.mentors = C.photos.mentors || [];
       m.innerHTML = '<div class="panel">' +
-        photoList('base.gallery', 'Фотографии усадьбы', 'Первая фотография будет фоном главного экрана усадьбы. Порядок меняйте стрелками.') +
+        photoList('base.gallery', 'Общая галерея усадьбы', 'Показывается внизу раздела усадьбы. Фото домиков и пространств меняются на вкладке «Усадьба». Порядок меняйте стрелками.') +
         photoList('school.gallery', 'Фотографии школы (праздники, встречи)', 'Показываются в блоке «Как это было».') +
         photoList('photos.mentors', 'Для наставников', 'Загрузите фото, нажмите на него правой кнопкой и выберите «Копировать адрес изображения», затем вставьте ссылку в карточку наставника.') +
         '</div>';
@@ -300,6 +308,26 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
           '<p class="hint">Кнопка «Записаться» у мероприятий ведёт в Telegram, а если его нет — в группу ВКонтакте.</p>') +
         '</div>';
     }
+  }
+
+  function albumList(list, label, addLabel) {
+    var arr = getPath(list) || [];
+    var html = arr.map(function (a, i) {
+      var p = list + '.' + i + '.';
+      return '<div class="item"><div class="item-head"><b>' + esc(a.title || label) + '</b>' + itemTools(list, i, arr.length) + '</div>' +
+        field('Название', p + 'title') + field('Короткое описание', p + 'text', { area: true }) +
+        field('Что есть внутри (каждый пункт с новой строки)', p + 'features', { area: true }) +
+        '<div class="f" style="font-size:14px;font-weight:600;color:var(--muted)">Фотографии (первые три видны на карточке)</div>' +
+        photoGrid(p + 'photos') + '</div>';
+    }).join('');
+    var blank = { title: '', text: '', features: '', photos: [] };
+    return html + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>' + esc(addLabel) + '</button></div>';
+  }
+
+  function heroPhoto() {
+    var u = C.base.heroImage || '';
+    return (u ? '<div class="photos" style="grid-template-columns:minmax(0,360px)"><div class="photo"><img src="' + esc(thumb(u)) + '" alt=""></div></div>' : '<p class="hint">Фото не выбрано.</p>') +
+      '<div><label class="btn upload">Заменить фото<input type="file" accept="image/*" data-upload-single="base.heroImage"></label> <span class="hint" data-progress="base.heroImage"></span></div>';
   }
 
   function eventsList() {
@@ -336,6 +364,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       setPath(el.dataset.path, el.type === 'checkbox' ? el.checked : el.value); markDirty();
     }
     if (el.dataset && el.dataset.upload) uploadFiles(el.dataset.upload, el.files, el);
+    if (el.dataset && el.dataset.uploadSingle) uploadFiles(el.dataset.uploadSingle, el.files, el, true);
   });
 
   document.addEventListener('click', function (e) {
@@ -372,7 +401,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       img.src = url;
     });
   }
-  function uploadFiles(list, files, input) {
+  function uploadFiles(list, files, input, single) {
     files = Array.prototype.slice.call(files || []);
     if (!files.length) return;
     var prog = $('[data-progress="' + list + '"]');
@@ -384,6 +413,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         return resize(f).then(function (b64) {
           return api('/api/upload', { method: 'POST', body: JSON.stringify({ data: b64, type: 'image/jpeg' }) });
         }).then(function (j) {
+          if (single) { setPath(list, j.url); done++; markDirty(); return; }
           var arr = getPath(list); if (!arr) { setPath(list, []); arr = getPath(list); }
           arr.push({ url: j.url, caption: '' }); done++; markDirty();
         });

@@ -223,7 +223,17 @@ dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-hei
 dialog.lightbox::backdrop{background:rgba(5,8,20,.9)}
 dialog.lightbox img{max-width:94vw;max-height:86vh;border-radius:12px;margin:auto}
 dialog.lightbox p{color:#fff;text-align:center;margin:10px 0 0}
-dialog.lightbox .close{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+dialog.lightbox .close,dialog.lightbox .nav{position:fixed;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+dialog.lightbox .close:hover,dialog.lightbox .nav:hover{background:rgba(255,255,255,.28)}
+dialog.lightbox .close{top:16px;right:16px;font-size:28px;line-height:1}
+dialog.lightbox .nav{top:50%;margin-top:-25px}
+dialog.lightbox .nav.prev{left:16px}
+dialog.lightbox .nav.next{right:16px}
+dialog.lightbox .nav::before{content:"";width:12px;height:12px;border-top:2px solid #fff;border-right:2px solid #fff}
+dialog.lightbox .nav.prev::before{transform:translateX(3px) rotate(-135deg)}
+dialog.lightbox .nav.next::before{transform:translateX(-3px) rotate(45deg)}
+dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:14px;font-weight:600}
+@media (max-width:640px){dialog.lightbox .nav{top:auto;bottom:18px;margin:0}}
 
 /* Переходы между разделами */
 .bridge{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:clamp(32px,5vw,56px);border-radius:30px;color:#fff;overflow:hidden;background:linear-gradient(120deg,#2F4424,#5D7A45 60%,#8C9A63)}
@@ -237,10 +247,34 @@ dialog.lightbox .close{position:fixed;top:16px;right:16px;width:46px;height:46px
 @media (max-width:760px){.bridge{grid-template-columns:1fr}}
 
 /* ====== УСАДЬБА ====== */
-.hero-base{position:relative;min-height:min(82vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(180deg,#C9B98F 0%,#9FA77A 45%,#5D7A45 100%)}
-.hero-base .bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.hero-base svg.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:65%}
-.hero-base::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,15,0) 30%,rgba(20,28,15,.65) 100%)}
+.hero-base{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2F4424}
+.hero-base .bg,.hero-base video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.hero-base video{opacity:0;transition:opacity 1.2s ease}
+.hero-base video.on{opacity:1}
+.hero-base::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,22,12,.55) 0%,rgba(16,22,12,0) 65%),linear-gradient(180deg,rgba(16,22,12,.35) 0%,rgba(16,22,12,.05) 35%,rgba(16,22,12,.72) 100%)}
+
+/* Карточки домиков и пространств с фотоальбомом */
+.albums{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
+@media (max-width:820px){.albums{grid-template-columns:1fr}}
+.album{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.album:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(40,60,20,.55)}
+.album .shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:16/10;background:var(--bg-2)}
+.album .shots{overflow:hidden}
+.album .shots button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;display:block;min-height:0;min-width:0}
+.album .shots button:first-child{grid-row:1/3}
+.album .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.album .shots button:hover img{transform:scale(1.06)}
+.album .shots.one{grid-template-columns:1fr;grid-template-rows:1fr}
+.album .count{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+.album .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.album h3{margin:0;font-size:28px}
+.album p{margin:0;color:var(--muted)}
+.album ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15.5px}
+.album li{display:flex;gap:12px;align-items:baseline}
+.album li::before{content:"";flex:none;width:7px;height:7px;border:1.5px solid var(--accent);transform:rotate(45deg) translateY(-1px)}
+.album .more{margin-top:auto;padding-top:6px}
+.albums.compact .album h3{font-size:25px}
+.albums.compact .shots{aspect-ratio:16/9}
 .hero-base .in{position:relative;z-index:1;padding:0 0 clamp(44px,7vw,88px)}
 .hero-base h1{font-size:clamp(46px,7.5vw,92px);margin:0 0 .12em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero-base .sub{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:clamp(14px,1.7vw,18px);margin:0 0 18px;opacity:.95}
@@ -347,7 +381,7 @@ footer a:hover{text-decoration:underline}
       <div class="wrap about-grid">
         <div class="frame reveal">
           <img src="/assets/elder.webp" width="820" height="820" loading="lazy" alt="Наставник рассказывает детям о мудрости Предков на берегу реки">
-          <div class="seal"><img src="/assets/apple-touch-icon.png" alt="" width="84" height="84"></div>
+          <div class="seal"><img src="/assets/logo-round.webp" alt="" width="84" height="84"></div>
         </div>
         <div class="reveal">
           <div class="eyebrow">О школе</div>
@@ -435,11 +469,7 @@ footer a:hover{text-decoration:underline}
   <div class="page" id="base">
     <section class="hero-base">
       <div class="bg" id="baseHeroBg"></div>
-      <svg class="hills" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" id="baseHills">
-        <path d="M0 230 C 180 150 340 190 520 140 C 700 90 860 170 1040 130 C 1220 90 1340 140 1440 120 L1440 400 L0 400Z" fill="#7E9160" opacity=".8"/>
-        <path d="M0 290 C 220 230 420 280 640 240 C 860 200 1080 270 1300 230 C 1380 216 1420 222 1440 226 L1440 400 L0 400Z" fill="#5C7444"/>
-        <path d="M0 340 C 260 310 520 350 780 320 C 1040 290 1260 330 1440 315 L1440 400 L0 400Z" fill="#3F5530"/>
-      </svg>
+      <video id="baseHeroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="wrap in">
         <span class="badge" data-bind="base.status"></span>
         <p class="sub" data-bind="base.subtitle"></p>
@@ -466,6 +496,27 @@ footer a:hover{text-decoration:underline}
       </div>
     </section>
 
+    <section class="section alt" id="b-stay">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2 data-bind="base.stayTitle"></h2>
+          <p class="lead">Нажмите на фото, чтобы посмотреть весь домик</p>
+        </div>
+        <div class="albums" id="stay"></div>
+      </div>
+    </section>
+
+    <section class="section" id="b-spaces">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2 data-bind="base.spacesTitle"></h2>
+        </div>
+        <div class="albums compact" id="spaces"></div>
+      </div>
+    </section>
+
     <section class="section alt" id="b-purposes">
       <div class="wrap">
         <div class="center reveal">
@@ -476,7 +527,7 @@ footer a:hover{text-decoration:underline}
       </div>
     </section>
 
-    <section class="section" id="b-gallery" hidden>
+    <section class="section" id="b-gallery" hidden style="padding-top:0">
       <div class="wrap">
         <div class="center reveal">
           <div class="orn"><i></i></div>
@@ -555,7 +606,10 @@ footer a:hover{text-decoration:underline}
 </footer>
 
 <dialog class="lightbox" id="lightbox">
+  <span class="cnt"></span>
   <button class="close" type="button" aria-label="Закрыть">&times;</button>
+  <button class="nav prev" type="button" aria-label="Предыдущее фото"></button>
+  <button class="nav next" type="button" aria-label="Следующее фото"></button>
   <img alt="">
   <p></p>
 </dialog>
@@ -583,7 +637,7 @@ footer a:hover{text-decoration:underline}
   /* ---------- Переключение разделов ---------- */
   var NAV = {
     school: [['#s-about','О школе'],['#s-topics','Знания'],['#s-directions','Направления'],['#s-events','Мероприятия']],
-    base: [['#b-about','О месте'],['#b-purposes','Для чего'],['#b-route','Как добраться']]
+    base: [['#b-about','О месте'],['#b-stay','Где жить'],['#b-spaces','Территория'],['#b-route','Как добраться']]
   };
   var TITLES = {
     school: 'Кладовест — Школа родной Веры',
@@ -612,6 +666,8 @@ footer a:hover{text-decoration:underline}
     if (opts.push && location.pathname !== path) history.pushState({ s: name }, '', path);
     movePill();
     observeReveal();
+    var hv = $('#baseHeroVideo');
+    if (hv && hv.getAttribute('src')) { if (name === 'base') { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }
   }
 
   document.addEventListener('click', function (e) {
@@ -650,11 +706,36 @@ footer a:hover{text-decoration:underline}
     }).sort(function (a, b) { return (a.date || '9999').localeCompare(b.date || '9999'); });
   }
 
-  function gallery(el, section, items) {
-    items = (items || []).filter(function (g) { return safeUrl(g.url); });
+  // Уменьшенная копия для превью (есть у фото из assets/baza)
+  function thumb(u) { return /^\/assets\/baza\/[^/]+\.webp$/.test(u) && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
+  var ALBUMS = {}; // id альбома -> [{url, caption}]
+
+  function photosOf(list) { return (list || []).filter(function (g) { return g && safeUrl(g.url); }); }
+
+  function gallery(el, section, items, id) {
+    items = photosOf(items);
     $(section).hidden = !items.length;
-    el.innerHTML = items.map(function (g) {
-      return '<button type="button" data-full="' + esc(g.url) + '" data-cap="' + esc(g.caption || '') + '"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.caption || 'Фотография') + '"></button>';
+    ALBUMS[id] = items;
+    el.innerHTML = items.map(function (g, i) {
+      return '<button type="button" data-album="' + id + '" data-i="' + i + '"><img loading="lazy" src="' + esc(thumb(g.url)) + '" alt="' + esc(g.caption || 'Фотография') + '"></button>';
+    }).join('');
+  }
+
+  function albums(el, list, prefix, btnLabel) {
+    el.innerHTML = (list || []).filter(function (a) { return a && a.title; }).map(function (a, n) {
+      var id = prefix + n, ph = photosOf(a.photos);
+      ALBUMS[id] = ph.map(function (p) { return { url: p.url, caption: a.title }; });
+      var shots = ph.slice(0, 3).map(function (p, i) {
+        return '<button type="button" data-album="' + id + '" data-i="' + i + '" aria-label="Фото: ' + esc(a.title) + '"><img loading="lazy" src="' + esc(thumb(p.url)) + '" alt="' + esc(a.title) + '">' +
+          (i === Math.min(2, ph.length - 1) && ph.length > 1 ? '<span class="count">' + ph.length + ' фото</span>' : '') + '</button>';
+      }).join('');
+      var feats = String(a.features || '').split(/\n+/).map(function (f) { return f.trim(); }).filter(Boolean);
+      return '<article class="album reveal">' +
+        (ph.length ? '<div class="shots' + (ph.length < 3 ? ' one' : '') + '">' + (ph.length < 3 ? shots.split('</button>')[0] + '</button>' : shots) + '</div>' : '') +
+        '<div class="body"><h3>' + esc(a.title) + '</h3>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') +
+        (feats.length ? '<ul>' + feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+        (ph.length > 1 ? '<div class="more"><button class="btn small ghost" type="button" data-album="' + id + '" data-i="0">' + btnLabel + '</button></div>' : '') +
+        '</div></article>';
     }).join('');
   }
 
@@ -697,12 +778,17 @@ footer a:hover{text-decoration:underline}
         (m.role ? '<div class="role">' + esc(m.role) + '</div>' : '') + '<p>' + esc(m.text) + '</p></div></div>';
     }).join('');
 
-    gallery($('#schoolGallery'), '#s-gallery', C.school.gallery);
-    gallery($('#baseGallery'), '#b-gallery', C.base.gallery);
+    gallery($('#schoolGallery'), '#s-gallery', C.school.gallery, 'sg');
+    gallery($('#baseGallery'), '#b-gallery', C.base.gallery, 'bg');
+    albums($('#stay'), C.base.stay, 'st', 'Все фото домика');
+    albums($('#spaces'), C.base.spaces, 'sp', 'Смотреть фото');
+    $('#b-stay').hidden = !(C.base.stay || []).length;
+    $('#b-spaces').hidden = !(C.base.spaces || []).length;
 
-    var heroPhoto = (C.base.gallery || []).filter(function (g) { return safeUrl(g.url); })[0];
-    $('#baseHeroBg').style.backgroundImage = heroPhoto ? 'url("' + heroPhoto.url.replace(/"/g, '') + '")' : '';
-    $('#baseHills').style.display = heroPhoto ? 'none' : '';
+    // Первый экран усадьбы: фото (и видео на больших экранах)
+    var heroImg = safeUrl(C.base.heroImage) || (photosOf(C.base.gallery)[0] || {}).url || '';
+    $('#baseHeroBg').style.backgroundImage = heroImg ? 'url("' + heroImg.replace(/"/g, '') + '")' : '';
+    setupHeroVideo(safeUrl(C.base.heroVideo));
 
     var q = encodeURIComponent(C.base.mapQuery || C.base.address || '');
     $('#mapLink').href = 'https://yandex.ru/maps/?text=' + q;
@@ -731,16 +817,58 @@ footer a:hover{text-decoration:underline}
     observeReveal();
   }
 
-  /* ---------- Галерея: просмотр ---------- */
-  var lb = $('#lightbox');
+  /* ---------- Видео на первом экране усадьбы ---------- */
+  function setupHeroVideo(src) {
+    var v = $('#baseHeroVideo');
+    var conn = navigator.connection || {};
+    var allowed = src && window.matchMedia('(min-width:700px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !conn.saveData;
+    if (!allowed) { v.removeAttribute('src'); v.classList.remove('on'); return; }
+    if (v.getAttribute('src') !== src) {
+      v.src = src;
+      v.oncanplay = function () { v.classList.add('on'); };
+    }
+    if (root.getAttribute('data-section') === 'base') { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+
+  /* ---------- Просмотр фото с листанием ---------- */
+  var lb = $('#lightbox'), cur = { id: '', i: 0 };
+  function show() {
+    var list = ALBUMS[cur.id] || [];
+    if (!list.length) return;
+    cur.i = (cur.i + list.length) % list.length;
+    var ph = list[cur.i];
+    $('img', lb).src = ph.url;
+    $('img', lb).alt = ph.caption || 'Фотография';
+    $('p', lb).textContent = ph.caption || '';
+    $('.cnt', lb).textContent = list.length > 1 ? (cur.i + 1) + ' / ' + list.length : '';
+    $$('.nav', lb).forEach(function (b) { b.hidden = list.length < 2; });
+    var next = list[(cur.i + 1) % list.length]; if (next) { var im = new Image(); im.src = next.url; }
+  }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.gallery button');
+    var b = e.target.closest('[data-album]');
     if (!b) return;
-    $('img', lb).src = b.dataset.full;
-    $('p', lb).textContent = b.dataset.cap || '';
-    if (lb.showModal) lb.showModal();
+    cur = { id: b.dataset.album, i: Number(b.dataset.i) || 0 };
+    show();
+    if (lb.showModal && !lb.open) lb.showModal();
   });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.close')) lb.close(); });
+  lb.addEventListener('click', function (e) {
+    if (e.target.closest('.nav.prev')) { cur.i--; show(); return; }
+    if (e.target.closest('.nav.next')) { cur.i++; show(); return; }
+    if (e.target === lb || e.target.closest('.close')) lb.close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft') { cur.i--; show(); }
+    if (e.key === 'ArrowRight') { cur.i++; show(); }
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) { cur.i += dx < 0 ? 1 : -1; show(); }
+  });
 
   /* ---------- Появление блоков ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
