@@ -251,10 +251,15 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     var m = $('#main');
     if (tab === 'school') {
       m.innerHTML = '<div class="panel">' +
-        box('Первый экран', 'Короткая фраза под логотипом.', field('Текст под логотипом', 'school.heroText', { area: true })) +
+        box('Первый экран', 'Фраза под баннером с логотипом.', field('Текст под баннером', 'school.heroText', { area: true })) +
+        box('Основы школы', 'Строка с ключевыми словами под первым экраном.', stringList('school.pillars', 'Добавить пункт')) +
         box('О школе', 'Пустая строка между абзацами делает новый абзац.',
-          field('Заголовок', 'school.aboutTitle') + field('Текст', 'school.aboutText', { area: true, tall: true })) +
-        box('Что изучаем', 'Список тем справа от текста «О школе».', stringList('school.topics', 'Добавить тему')) +
+          field('Заголовок', 'school.aboutTitle') + field('Текст', 'school.aboutText', { area: true, tall: true }) +
+          field('Девиз', 'school.motto', { hint: 'Показывается под текстом «О школе» и под большой цитатой' })) +
+        box('Чему учим', 'Карточки тем.',
+          field('Заголовок блока', 'school.topicsTitle') +
+          cardList('school.topics', 'Тема', [['Название', 'title'], ['Короткое описание', 'text', { area: true }]], 'Добавить тему', { title: '', text: '' })) +
+        box('Большая цитата', 'Крупный текст на фоне с книгами и рекой.', field('Цитата', 'school.slogan', { area: true })) +
         box('Направления', 'Карточки «Праздники», «Обучение» и т. д.',
           cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
         box('Наставники', 'Блок появится на сайте, когда будет добавлен хотя бы один наставник. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
