@@ -248,12 +248,12 @@ dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%)
 
 /* ====== УСАДЬБА ====== */
 .hero-base{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2F4424}
-.slides{position:absolute;inset:0;overflow:hidden}
+.slides{position:absolute;inset:0;overflow:hidden;z-index:0;isolation:isolate}
 .slides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.02);transition:opacity 2.5s ease-in-out;will-change:opacity,transform}
 .slides .sl.on{opacity:1;animation:kenburns 10s linear forwards}
 @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09)}}
 @media (prefers-reduced-motion:reduce){.slides .sl.on{animation:none}}
-.hero-base::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,22,12,.55) 0%,rgba(16,22,12,0) 65%),linear-gradient(180deg,rgba(16,22,12,.35) 0%,rgba(16,22,12,.05) 35%,rgba(16,22,12,.72) 100%)}
+.hero-base::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,22,12,.55) 0%,rgba(16,22,12,0) 65%),linear-gradient(180deg,rgba(16,22,12,.35) 0%,rgba(16,22,12,.05) 35%,rgba(16,22,12,.72) 100%)}
 
 /* Карточки домиков и пространств с фотоальбомом */
 .albums{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
@@ -277,7 +277,7 @@ dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%)
 .album .more{margin-top:auto;padding-top:6px}
 .albums.compact .album h3{font-size:25px}
 .albums.compact .shots{aspect-ratio:16/9}
-.hero-base .in{position:relative;z-index:1;padding:0 0 clamp(44px,7vw,88px)}
+.hero-base .in{position:relative;z-index:2;padding:0 0 clamp(44px,7vw,88px)}
 .hero-base h1{font-size:clamp(46px,7.5vw,92px);margin:0 0 .12em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero-base .sub{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:clamp(14px,1.7vw,18px);margin:0 0 18px;opacity:.95}
 .hero-base .lead{color:rgba(255,255,255,.9);max-width:560px}
