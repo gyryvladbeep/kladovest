@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель управления — Кладовест</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+:root{--bg:#F6F2E9;--card:#fff;--ink:#2E2412;--muted:#7A6A50;--accent:#B07A1E;--line:#E6DAC2;--ok:#2E6B1E;--err:#9A2B15}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.danger{background:#fff;color:var(--err);border-color:#E3B6AA}
+.btn.small{padding:6px 12px;font-size:14px}
+
+/* Вход */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;gap:14px;text-align:center}
+.login img{width:84px;height:84px;border-radius:50%;margin:0 auto}
+.login h1{margin:0;font-size:22px}
+
+/* Основной экран */
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.head b{font-size:18px}
+.head .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-size:14px;color:var(--muted)}
+.status.dirty{color:#A0620F;font-weight:600}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err)}
+.tabs{display:flex;gap:4px;padding:0 20px;max-width:1100px;margin:0 auto;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;border-bottom:3px solid transparent;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
+.tabs button.on{color:var(--accent);border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+.panel{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.box h2{margin:0;font-size:19px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
+.f input,.f textarea,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#FFFDF8;font-weight:400;color:var(--ink)}
+.f textarea{min-height:90px;resize:vertical}
+.f textarea.tall{min-height:180px}
+.f input:focus,.f textarea:focus,.f select:focus{outline:0;border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:700px){.row,.row3{grid-template-columns:1fr}}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:#FFFCF5}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-head b{font-size:15px}
+.item-tools{display:flex;gap:6px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:grid}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.photo .in{padding:8px;display:grid;gap:6px}
+.photo input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+.photo .tools{display:flex;gap:4px;justify-content:space-between}
+.upload{display:inline-flex}
+.upload input{display:none}
+.lead{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.lead .when{font-size:13px;color:var(--muted)}
+.lead dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:8px 0 0}
+.lead dt{color:var(--muted);font-size:14px}
+.lead dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2E2412;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:100;max-width:90vw}
+</style>
+</head>
+<body>
+
+<section class="login" id="loginView">
+  <form id="loginForm">
+    <img src="/assets/apple-touch-icon.png" alt="">
+    <h1>Панель управления сайтом</h1>
+    <p class="hint">Кладовест и усадьба «Белый Яр»</p>
+    <label class="f" style="text-align:left">Пароль
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn" type="submit" style="justify-content:center">Войти</button>
+    <p class="hint" id="loginErr" style="color:var(--err)"></p>
+  </form>
+</section>
+
+<div id="appView" class="hidden">
+  <header>
+    <div class="head">
+      <b>Панель управления</b>
+      <div class="right">
+        <span class="status" id="status">Все изменения сохранены</span>
+        <a class="btn ghost small" href="/" target="_blank">Открыть сайт</a>
+        <button class="btn" id="saveBtn" type="button">Сохранить</button>
+        <button class="btn ghost small" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="school" class="on">Школа</button>
+      <button data-tab="events">Мероприятия</button>
+      <button data-tab="base">Усадьба</button>
+      <button data-tab="photos">Фотографии</button>
+      <button data-tab="contacts">Контакты</button>
+      <button data-tab="leads">Заявки</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script src="/assets/defaults.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOKEN_KEY = 'kladovest_admin_token';
+  var token = '';
+  try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+  var C = null;          // редактируемый контент
+  var dirty = false;
+  var tab = 'school';
+
+  function $(s, el) { return (el || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function toast(t) {
+    var el = document.createElement('div'); el.className = 'toast'; el.textContent = t;
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 3200);
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    if (token) opts.headers.Authorization = 'Bearer ' + token;
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && path !== '/api/login') { logout(); throw new Error('Сессия закончилась, войдите заново'); }
+        if (!r.ok) throw new Error(j.error || 'Ошибка ' + r.status);
+        return j;
+      });
+    });
+  }
+  function getPath(p) { return p.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, C); }
+  function setPath(p, v) {
+    var ks = p.split('.'), o = C;
+    for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null) o[ks[i]] = {}; o = o[ks[i]]; }
+    o[ks[ks.length - 1]] = v;
+  }
+  function markDirty() {
+    dirty = true;
+    var s = $('#status'); s.textContent = 'Есть несохранённые изменения'; s.className = 'status dirty';
+  }
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Вход / выход ---------- */
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#loginErr').textContent = '';
+    var btn = $('button', this); btn.disabled = true;
+    api('/api/login', { method: 'POST', body: JSON.stringify({ password: this.password.value }) })
+      .then(function (j) { token = j.token; try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {} start(); })
+      .catch(function (err) { $('#loginErr').textContent = err.message; })
+      .then(function () { btn.disabled = false; });
+  });
+  function logout() {
+    token = ''; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden');
+  }
+  $('#logoutBtn').addEventListener('click', function () {
+    if (dirty && !confirmLeave()) return;
+    logout();
+  });
+  function confirmLeave() { return window.confirm('Есть несохранённые изменения. Выйти без сохранения?'); }
+
+  function start() {
+    fetch('/api/content', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (c) { if (!c || !c.school || !c.base) throw 0; C = c; })
+      .catch(function () { C = JSON.parse(JSON.stringify(window.SITE_DEFAULTS)); })
+      .then(function () {
+        $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+        draw();
+      });
+  }
+
+  /* ---------- Сохранение ---------- */
+  $('#saveBtn').addEventListener('click', function () {
+    var btn = this, s = $('#status');
+    btn.disabled = true; s.textContent = 'Сохраняем...'; s.className = 'status';
+    api('/api/content', { method: 'PUT', body: JSON.stringify(C) })
+      .then(function () { dirty = false; s.textContent = 'Сохранено. Изменения уже на сайте'; s.className = 'status ok'; })
+      .catch(function (err) { s.textContent = 'Не сохранилось: ' + err.message; s.className = 'status err'; })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- Вкладки ---------- */
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    tab = b.dataset.tab;
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+    draw();
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- Конструктор полей ---------- */
+  function field(label, path, opts) {
+    opts = opts || {};
+    var v = getPath(path); if (v == null) v = '';
+    var cls = opts.tall ? ' class="tall"' : '';
+    var input = opts.area
+      ? '<textarea data-path="' + path + '"' + cls + '>' + esc(v) + '</textarea>'
+      : '<input data-path="' + path + '" value="' + esc(v) + '"' + (opts.type ? ' type="' + opts.type + '"' : '') + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + '>';
+    return '<label class="f' + (opts.full ? ' full' : '') + '">' + esc(label) + input + (opts.hint ? '<span class="hint" style="font-weight:400">' + esc(opts.hint) + '</span>' : '') + '</label>';
+  }
+  function box(title, hint, inner) {
+    return '<div class="box"><h2>' + esc(title) + '</h2>' + (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') + inner + '</div>';
+  }
+  function itemTools(list, i, len) {
+    return '<div class="item-tools">' +
+      '<button class="btn ghost small" type="button" data-move="' + list + '" data-i="' + i + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + ' title="Выше">Выше</button>' +
+      '<button class="btn ghost small" type="button" data-move="' + list + '" data-i="' + i + '" data-d="1"' + (i === len - 1 ? ' disabled' : '') + ' title="Ниже">Ниже</button>' +
+      '<button class="btn danger small" type="button" data-del="' + list + '" data-i="' + i + '">Удалить</button></div>';
+  }
+  function cardList(list, label, fields, addLabel, blank) {
+    var arr = getPath(list) || [];
+    var html = arr.map(function (it, i) {
+      return '<div class="item"><div class="item-head"><b>' + esc(label) + ' ' + (i + 1) + '</b>' + itemTools(list, i, arr.length) + '</div>' +
+        fields.map(function (f) { return field(f[0], list + '.' + i + '.' + f[1], f[2]); }).join('') + '</div>';
+    }).join('');
+    return html + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>' + esc(addLabel) + '</button></div>';
+  }
+  function stringList(list, addLabel) {
+    var arr = getPath(list) || [];
+    return arr.map(function (s, i) {
+      return '<div class="item"><div class="item-head"><input data-path="' + list + '.' + i + '" value="' + esc(s) + '" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px">' + itemTools(list, i, arr.length) + '</div></div>';
+    }).join('') + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'""\'>' + esc(addLabel) + '</button></div>';
+  }
+  function photoList(list, title, hint) {
+    var arr = getPath(list) || [];
+    var html = '<div class="photos">' + arr.map(function (p, i) {
+      return '<div class="photo"><img src="' + esc(p.url) + '" alt="" loading="lazy"><div class="in">' +
+        '<input data-path="' + list + '.' + i + '.caption" value="' + esc(p.caption || '') + '" placeholder="Подпись (необязательно)">' +
+        '<div class="tools">' +
+        '<button class="btn ghost small" type="button" data-move="' + list + '" data-i="' + i + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>&larr;</button>' +
+        '<button class="btn danger small" type="button" data-del="' + list + '" data-i="' + i + '">Удалить</button>' +
+        '<button class="btn ghost small" type="button" data-move="' + list + '" data-i="' + i + '" data-d="1"' + (i === arr.length - 1 ? ' disabled' : '') + '>&rarr;</button>' +
+        '</div></div></div>';
+    }).join('') + '</div>';
+    if (!arr.length) html = '<p class="hint">Пока нет фотографий.</p>';
+    return box(title, hint, html + '<div><label class="btn upload">Добавить фото<input type="file" accept="image/*" multiple data-upload="' + list + '"></label> <span class="hint" data-progress="' + list + '"></span></div>');
+  }
+
+  /* ---------- Вкладки: содержимое ---------- */
+  function draw() {
+    var m = $('#main');
+    if (tab === 'school') {
+      m.innerHTML = '<div class="panel">' +
+        box('Первый экран', 'Короткая фраза под логотипом.', field('Текст под логотипом', 'school.heroText', { area: true })) +
+        box('О школе', 'Пустая строка между абзацами делает новый абзац.',
+          field('Заголовок', 'school.aboutTitle') + field('Текст', 'school.aboutText', { area: true, tall: true })) +
+        box('Что изучаем', 'Список тем справа от текста «О школе».', stringList('school.topics', 'Добавить тему')) +
+        box('Направления', 'Карточки «Праздники», «Обучение» и т. д.',
+          cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
+        box('Наставники', 'Блок появится на сайте, когда будет добавлен хотя бы один наставник. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
+          cardList('school.mentors', 'Наставник', [['Имя', 'name'], ['Кто это (например, «Основатель школы»)', 'role'], ['О наставнике', 'text', { area: true }], ['Ссылка на фото', 'photo', { ph: 'https://...' }]], 'Добавить наставника', { name: '', role: '', text: '', photo: '' })) +
+        box('Блок про усадьбу', 'Внизу раздела школы — переход к усадьбе.',
+          field('Заголовок', 'school.placeTitle') + field('Текст', 'school.placeText', { area: true })) +
+        '</div>';
+    } else if (tab === 'events') {
+      m.innerHTML = '<div class="panel">' + box('Мероприятия',
+        'Прошедшие мероприятия скрываются с сайта автоматически на следующий день после окончания. Снимите галочку «Показывать», чтобы временно скрыть мероприятие. Пример можно удалить.',
+        eventsList()) + '</div>';
+    } else if (tab === 'base') {
+      m.innerHTML = '<div class="panel">' +
+        box('Первый экран', 'Фоном первого экрана становится первая фотография из галереи усадьбы.',
+          '<div class="row">' + field('Название', 'base.name') + field('Подзаголовок', 'base.subtitle') + '</div>' +
+          field('Статус (плашка над названием)', 'base.status') + field('Короткое описание', 'base.heroText', { area: true })) +
+        box('О месте', 'Пустая строка между абзацами делает новый абзац.',
+          field('Заголовок', 'base.aboutTitle') + field('Текст', 'base.aboutText', { area: true, tall: true })) +
+        box('Сезон и стоимость', '', field('Сезон', 'base.season', { area: true }) + field('Стоимость', 'base.prices', { area: true })) +
+        box('Зачем приезжают', '', cardList('base.purposes', 'Пункт', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить пункт', { title: '', text: '' })) +
+        box('Как добраться', '',
+          field('Адрес', 'base.address') + field('Как проехать последний участок', 'base.route', { area: true }) +
+          field('Что искать на карте', 'base.mapQuery', { hint: 'Этот текст подставляется в поиск Яндекс Карт. Можно вписать координаты, например 44.84, 38.56' })) +
+        '</div>';
+    } else if (tab === 'photos') {
+      C.photos = C.photos || {};
+      C.photos.mentors = C.photos.mentors || [];
+      m.innerHTML = '<div class="panel">' +
+        photoList('base.gallery', 'Фотографии усадьбы', 'Первая фотография будет фоном главного экрана усадьбы. Порядок меняйте стрелками.') +
+        photoList('school.gallery', 'Фотографии школы (праздники, встречи)', 'Показываются в блоке «Как это было».') +
+        photoList('photos.mentors', 'Для наставников', 'Загрузите фото, нажмите на него правой кнопкой и выберите «Копировать адрес изображения», затем вставьте ссылку в карточку наставника.') +
+        '</div>';
+    } else if (tab === 'contacts') {
+      m.innerHTML = '<div class="panel">' +
+        box('Контакты', 'Показываются внизу сайта.',
+          '<div class="row">' + field('Телефон', 'contacts.phone', { ph: '+7 ...' }) + field('Почта', 'contacts.email') + '</div>' +
+          '<div class="row">' + field('Ссылка на Telegram', 'contacts.telegram') + field('Подпись к Telegram', 'contacts.telegramLabel') + '</div>' +
+          '<div class="row">' + field('Группа ВКонтакте', 'contacts.vkGroup') + field('Страница ВКонтакте', 'contacts.vkPersonal') + '</div>') +
+        box('Для политики конфиденциальности', 'Эти данные подставляются в страницу «Политика конфиденциальности».',
+          '<div class="row">' + field('ФИО или название организации владельца сайта', 'legal.owner') + field('Почта для запросов по персональным данным', 'legal.email') + '</div>') +
+        '</div>';
+    } else if (tab === 'leads') {
+      m.innerHTML = '<div class="panel"><div class="box"><h2>Заявки с сайта</h2><p class="hint">Последние 500 заявок. Новые сверху.</p><div id="leads" style="display:grid;gap:12px"><p class="hint">Загружаем...</p></div></div></div>';
+      api('/api/leads').then(function (j) {
+        var L = j.leads || [];
+        $('#leads').innerHTML = L.length ? L.map(function (l) {
+          var when = l.createdAt ? new Date(l.createdAt).toLocaleString('ru-RU') : '';
+          var rows = [['Имя', l.name], ['Контакт', l.contact], ['Интересует', l.interest], ['Даты', l.dates], ['Человек', l.people], ['Комментарий', l.comment]]
+            .filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+          return '<div class="lead"><div class="when">' + esc(when) + '</div><dl>' + rows + '</dl></div>';
+        }).join('') : '<p class="hint">Заявок пока нет.</p>';
+      }).catch(function (err) { $('#leads').innerHTML = '<p class="hint" style="color:var(--err)">' + esc(err.message) + '</p>'; });
+    }
+  }
+
+  function eventsList() {
+    var arr = C.events || (C.events = []);
+    var html = arr.map(function (ev, i) {
+      var p = 'events.' + i + '.';
+      return '<div class="item"><div class="item-head"><b>' + esc(ev.title || 'Новое мероприятие') + '</b>' + itemTools('events', i, arr.length) + '</div>' +
+        field('Название', p + 'title') +
+        '<div class="row3">' + field('Дата начала', p + 'date', { type: 'date' }) + field('Дата окончания (если несколько дней)', p + 'dateEnd', { type: 'date' }) +
+        '<label class="f">Формат<select data-path="' + p + 'format"><option value="offline"' + (ev.format !== 'online' ? ' selected' : '') + '>Очно</option><option value="online"' + (ev.format === 'online' ? ' selected' : '') + '>Онлайн</option></select></label></div>' +
+        '<div class="row">' + field('Место', p + 'place', { ph: 'Усадьба «Белый Яр» или ссылка на вебинар' }) + field('Стоимость', p + 'price', { ph: 'например, 3000 ₽ или «По запросу»' }) + '</div>' +
+        field('Описание', p + 'description', { area: true }) +
+        '<label class="check"><input type="checkbox" data-path="' + p + 'published"' + (ev.published !== false ? ' checked' : '') + '> Показывать на сайте</label>' +
+        '</div>';
+    }).join('');
+    var blank = { id: '', title: '', date: '', dateEnd: '', format: 'offline', place: 'Усадьба «Белый Яр»', price: '', description: '', published: true };
+    return (html || '<p class="hint">Мероприятий пока нет.</p>') + '<div><button class="btn" type="button" data-add="events" data-blank=\'' + esc(JSON.stringify(blank)) + '\' data-top="1">Добавить мероприятие</button></div>';
+  }
+
+  /* ---------- Ввод данных ---------- */
+  document.addEventListener('input', function (e) {
+    var el = e.target, p = el.dataset && el.dataset.path;
+    if (!p) return;
+    setPath(p, el.type === 'checkbox' ? el.checked : el.value);
+    if (p.indexOf('events.') === 0 && p.slice(-6) === '.title') {
+      var head = el.closest('.item') && $('.item-head b', el.closest('.item'));
+      if (head) head.textContent = el.value || 'Новое мероприятие';
+    }
+    markDirty();
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.path && (el.type === 'checkbox' || el.tagName === 'SELECT')) {
+      setPath(el.dataset.path, el.type === 'checkbox' ? el.checked : el.value); markDirty();
+    }
+    if (el.dataset && el.dataset.upload) uploadFiles(el.dataset.upload, el.files, el);
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.add) {
+      var arr = getPath(b.dataset.add); if (!arr) { setPath(b.dataset.add, []); arr = getPath(b.dataset.add); }
+      var blank = JSON.parse(b.dataset.blank);
+      if (blank && typeof blank === 'object' && 'id' in blank) blank.id = 'ev-' + Date.now();
+      if (b.dataset.top) arr.unshift(blank); else arr.push(blank);
+      markDirty(); draw();
+    } else if (b.dataset.del) {
+      if (!window.confirm('Удалить этот элемент?')) return;
+      getPath(b.dataset.del).splice(Number(b.dataset.i), 1); markDirty(); draw();
+    } else if (b.dataset.move) {
+      var a = getPath(b.dataset.move), i = Number(b.dataset.i), j = i + Number(b.dataset.d);
+      if (j < 0 || j >= a.length) return;
+      var t = a[i]; a[i] = a[j]; a[j] = t; markDirty(); draw();
+    }
+  });
+
+  /* ---------- Загрузка фото ---------- */
+  function resize(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1800, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var data = c.toDataURL('image/jpeg', 0.82);
+        resolve(data.split(',')[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Не удалось прочитать файл ' + file.name)); };
+      img.src = url;
+    });
+  }
+  function uploadFiles(list, files, input) {
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    var prog = $('[data-progress="' + list + '"]');
+    var done = 0;
+    var chain = Promise.resolve();
+    files.forEach(function (f) {
+      chain = chain.then(function () {
+        if (prog) prog.textContent = 'Загружаем ' + (done + 1) + ' из ' + files.length + '...';
+        return resize(f).then(function (b64) {
+          return api('/api/upload', { method: 'POST', body: JSON.stringify({ data: b64, type: 'image/jpeg' }) });
+        }).then(function (j) {
+          var arr = getPath(list); if (!arr) { setPath(list, []); arr = getPath(list); }
+          arr.push({ url: j.url, caption: '' }); done++; markDirty();
+        });
+      });
+    });
+    chain.then(function () { toast('Фото загружены. Не забудьте нажать «Сохранить»'); })
+      .catch(function (err) { toast(err.message); })
+      .then(function () { input.value = ''; draw(); });
+  }
+
+  if (token) start();
+})();
+</script>
+</body>
+</html>

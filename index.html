@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru" data-section="school">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кладовест — Школа родной Веры · Усадьба «Белый Яр»</title>
+<meta name="description" content="Кладовест — Школа родной Веры: праздники, обучение, ретриты и вебинары. Усадьба «Белый Яр» — пространство развития и отдыха в Краснодарском крае.">
+<meta property="og:title" content="Кладовест — Школа родной Веры">
+<meta property="og:description" content="Праздники, обучение, ретриты и вебинары. Усадьба «Белый Яр» — пространство развития и отдыха.">
+<meta property="og:image" content="/assets/logo.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCF8">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --radius:18px;
+  --shadow:0 10px 30px -12px rgba(60,40,10,.18);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --t:.45s cubic-bezier(.2,.7,.2,1);
+}
+html[data-section="school"]{
+  --bg:#FDFCF8; --bg-2:#F7F0E1; --card:#FFFFFF; --ink:#3A2911; --muted:#7A6547;
+  --accent:#B07A1E; --accent-2:#D9A441; --accent-ink:#FFFFFF; --line:#EADBBE;
+}
+html[data-section="base"]{
+  --bg:#F8F7F1; --bg-2:#E9ECDF; --card:#FFFFFF; --ink:#22301E; --muted:#5E6B55;
+  --accent:#4F6B3A; --accent-2:#A8854A; --accent-ink:#FFFFFF; --line:#D6DCC6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg);transition:background var(--t),color var(--t);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:.01em}
+h2{font-size:clamp(32px,4.5vw,48px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.section{padding:clamp(56px,9vw,104px) 0}
+.section.alt{background:var(--bg-2);transition:background var(--t)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* Орнамент-разделитель (ромбы, как на логотипе) */
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;color:var(--accent-2)}
+.orn::before,.orn::after{content:"";height:1px;width:64px;background:currentColor;opacity:.7}
+.orn i{width:10px;height:10px;border:1.5px solid currentColor;transform:rotate(45deg);display:block}
+.center{text-align:center}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background var(--t),border-color var(--t),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:10px 18px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Шапка */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background var(--t),border-color var(--t)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand b{font-family:var(--serif);font-size:24px;font-weight:700;white-space:nowrap}
+.switch{position:relative;display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:4px;transition:background var(--t)}
+.switch button{position:relative;z-index:1;border:0;background:none;padding:9px 18px;font:600 15px/1 var(--sans);color:var(--muted);cursor:pointer;border-radius:999px;transition:color var(--t);white-space:nowrap}
+.switch button[aria-pressed="true"]{color:var(--accent-ink)}
+.switch .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--accent);transition:transform var(--t),width var(--t),background var(--t)}
+nav.links{display:flex;gap:22px}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav.links a:hover{color:var(--accent)}
+@media (max-width:980px){nav.links{display:none}}
+@media (max-width:640px){
+  .top-in{height:auto;flex-wrap:wrap;padding:10px 0;gap:10px}
+  .brand b{font-size:21px}
+  .switch{order:3;width:100%}
+  .switch button{flex:1;padding:10px 8px}
+  .top .btn{padding:10px 16px;font-size:14px}
+}
+
+/* Разделы */
+.page{display:none;animation:fade .6s ease}
+html[data-section="school"] #school, html[data-section="base"] #base{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Первый экран школы */
+.hero-school{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,80px);text-align:center;background:radial-gradient(ellipse at 50% 30%,#FFF6DF 0%,var(--bg) 62%)}
+.hero-school img{width:min(680px,100%);height:auto;margin:0 auto;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.hero-school .lead{max-width:640px;margin:8px auto 28px}
+.hero-school .btns{justify-content:center}
+
+/* Первый экран базы */
+.hero-base{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(180deg,#C9B98F 0%,#9FA77A 45%,#5D7A45 100%)}
+.hero-base .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero-base svg.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:65%}
+.hero-base::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,15,0) 30%,rgba(20,28,15,.62) 100%)}
+.hero-base .in{position:relative;z-index:1;padding:0 0 clamp(40px,7vw,80px)}
+.hero-base h1{font-size:clamp(44px,7vw,84px);margin:0 0 .15em;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero-base .sub{font-family:var(--serif);font-size:clamp(22px,3vw,30px);margin:0 0 18px;opacity:.95}
+.hero-base .lead{color:rgba(255,255,255,.9);max-width:560px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);font-size:14px;font-weight:600;margin-bottom:18px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#B9E08F}
+.hero-base .btn{background:#fff;color:var(--accent);border-color:#fff}
+.hero-base .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+
+/* Сетки и карточки */
+.grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .3s,border-color var(--t)}
+.card:hover{transform:translateY(-4px)}
+.card .num{font-family:var(--serif);font-size:34px;color:var(--accent-2);line-height:1;margin-bottom:10px}
+.card p{margin:0;color:var(--muted)}
+.topics{list-style:none;padding:28px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.topics li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-family:var(--serif);font-size:22px;font-weight:600}
+.topics li:last-child{border-bottom:0}
+.topics li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--accent-2);transform:rotate(45deg)}
+.text p:last-child{margin-bottom:0}
+
+/* Мероприятия */
+.events{display:grid;gap:18px}
+.event{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow)}
+.event .date{text-align:center;border-right:1px solid var(--line);padding-right:20px}
+.event .date b{display:block;font-family:var(--serif);font-size:42px;line-height:1;color:var(--accent)}
+.event .date span{font-size:14px;color:var(--muted);text-transform:lowercase}
+.event h3{margin:0 0 6px;font-size:25px}
+.event .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.event .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--bg-2);color:var(--accent);font-weight:600;font-size:13px}
+.event .tag.sample{background:#FFF0D6;color:#9A6512}
+.event p{margin:0;color:var(--muted);font-size:16px}
+@media (max-width:720px){
+  .event{grid-template-columns:1fr;gap:14px}
+  .event .date{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px;text-align:left;display:flex;align-items:baseline;gap:10px}
+}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--muted)}
+
+/* Наставники */
+.mentors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.mentor{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.mentor .ph{aspect-ratio:4/5;background:var(--bg-2) center/cover}
+.mentor .in{padding:22px}
+.mentor h3{margin:0 0 4px}
+.mentor .role{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:10px}
+.mentor p{color:var(--muted);font-size:16px;margin:0}
+
+/* Галерея */
+.gallery{columns:3 260px;column-gap:14px}
+.gallery button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg-2);break-inside:avoid}
+.gallery img{width:100%;transition:transform .5s}
+.gallery button:hover img{transform:scale(1.04)}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog.lightbox::backdrop{background:rgba(10,8,4,.85)}
+dialog.lightbox img{max-width:94vw;max-height:86vh;border-radius:10px;margin:auto}
+dialog.lightbox p{color:#fff;text-align:center;margin:10px 0 0}
+dialog.lightbox .close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+
+/* Блок-переход к базе / к школе */
+.bridge{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(28px,4vw,44px);border-radius:24px;background:linear-gradient(120deg,#5D7A45,#8C9A63);color:#fff;box-shadow:var(--shadow)}
+.bridge.to-school{background:linear-gradient(120deg,#B07A1E,#D9A441)}
+.bridge h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:.3em}
+.bridge p{margin:0;opacity:.92}
+.bridge .btn{background:#fff;color:#33452A;border-color:#fff}
+.bridge.to-school .btn{color:#7A5312}
+@media (max-width:720px){.bridge{grid-template-columns:1fr}}
+
+/* Как добраться */
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--bg-2);min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.route{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:20px 0;box-shadow:var(--shadow)}
+.route b{display:block;font-family:var(--serif);font-size:22px;margin-bottom:6px}
+
+/* Форма заявки */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+@media (max-width:640px){.form{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;font:500 16px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{padding:14px 16px;border-radius:12px;font-weight:600;display:none}
+.form-msg.ok{display:block;background:#E7F2DD;color:#2E5418}
+.form-msg.err{display:block;background:#FBE4DF;color:#8A2A16}
+
+/* Подвал */
+footer{background:#2A1F10;color:#E9DFC9;padding:56px 0 32px;transition:background var(--t)}
+html[data-section="base"] footer{background:#1F2A1A}
+footer a{color:#F3E2B5;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h4{font-family:var(--serif);font-size:22px;margin:0 0 12px;color:#fff;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;opacity:.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Появление при прокрутке */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" data-go="school" aria-label="На главную">
+      <img src="/assets/favicon.png" alt="" width="40" height="40">
+      <b id="brandName">Кладовест</b>
+    </a>
+    <div class="switch" role="group" aria-label="Раздел сайта">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" data-go="school" aria-pressed="true">Школа «Кладовест»</button>
+      <button type="button" data-go="base" aria-pressed="false">Усадьба «Белый Яр»</button>
+    </div>
+    <nav class="links" id="navLinks"></nav>
+    <a class="btn small" href="#zayavka">Оставить заявку</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== ШКОЛА ===================== -->
+  <div class="page" id="school">
+    <section class="hero-school">
+      <div class="wrap">
+        <h1 class="hp" id="s-h1">Кладовест — Школа родной Веры</h1>
+        <img src="/assets/logo.webp" srcset="/assets/logo-sm.webp 836w, /assets/logo.webp 1672w" sizes="(max-width:720px) 100vw, 680px" width="1672" height="941" alt="Кладовест — Школа родной Веры" fetchpriority="high">
+        <p class="lead" data-bind="school.heroText"></p>
+        <div class="btns">
+          <a class="btn" href="#s-events">Ближайшие мероприятия</a>
+          <a class="btn ghost" href="#zayavka">Записаться</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="s-about">
+      <div class="wrap grid-2">
+        <div class="reveal">
+          <div class="eyebrow">Кладовест</div>
+          <h2 data-bind="school.aboutTitle"></h2>
+          <div class="text lead" data-bind-paras="school.aboutText"></div>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">Что изучаем</div>
+          <ul class="topics" id="topics"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="s-directions">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Направления</h2>
+        </div>
+        <div class="cards" id="directions"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="s-events">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Ближайшие мероприятия</h2>
+          <p class="lead">Праздники, ретриты, погружения и вебинары</p>
+        </div>
+        <div class="events" id="events"></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-mentors" hidden>
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Наставники</h2>
+        </div>
+        <div class="mentors" id="mentors"></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-gallery" hidden>
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Как это было</h2>
+        </div>
+        <div class="gallery" id="schoolGallery"></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-place">
+      <div class="wrap">
+        <div class="bridge reveal">
+          <div>
+            <h2 data-bind="school.placeTitle"></h2>
+            <p data-bind="school.placeText"></p>
+          </div>
+          <a class="btn" href="/baza" data-go="base">Об усадьбе «Белый Яр»</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== БАЗА ===================== -->
+  <div class="page" id="base">
+    <section class="hero-base">
+      <div class="bg" id="baseHeroBg"></div>
+      <svg class="hills" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" id="baseHills">
+        <path d="M0 230 C 180 150 340 190 520 140 C 700 90 860 170 1040 130 C 1220 90 1340 140 1440 120 L1440 400 L0 400Z" fill="#7E9160" opacity=".8"/>
+        <path d="M0 290 C 220 230 420 280 640 240 C 860 200 1080 270 1300 230 C 1380 216 1420 222 1440 226 L1440 400 L0 400Z" fill="#5C7444"/>
+        <path d="M0 340 C 260 310 520 350 780 320 C 1040 290 1260 330 1440 315 L1440 400 L0 400Z" fill="#3F5530"/>
+      </svg>
+      <div class="wrap in">
+        <span class="badge" data-bind="base.status"></span>
+        <h1 data-bind="base.name"></h1>
+        <p class="sub" data-bind="base.subtitle"></p>
+        <p class="lead" data-bind="base.heroText"></p>
+        <div class="btns">
+          <a class="btn" href="#zayavka">Оставить заявку</a>
+          <a class="btn ghost" href="#b-route">Как добраться</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="b-about">
+      <div class="wrap grid-2">
+        <div class="reveal">
+          <div class="eyebrow">Белый Яр</div>
+          <h2 data-bind="base.aboutTitle"></h2>
+          <div class="text lead" data-bind-paras="base.aboutText"></div>
+        </div>
+        <div class="reveal" style="display:grid;gap:18px">
+          <div class="card"><h3>Сезон</h3><p data-bind="base.season"></p></div>
+          <div class="card"><h3>Стоимость</h3><p data-bind="base.prices"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="b-purposes">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Зачем приезжают</h2>
+        </div>
+        <div class="cards" id="purposes"></div>
+      </div>
+    </section>
+
+    <section class="section" id="b-gallery" hidden>
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2>Фотографии</h2>
+        </div>
+        <div class="gallery" id="baseGallery"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="b-route">
+      <div class="wrap grid-2">
+        <div class="reveal">
+          <div class="eyebrow">Как добраться</div>
+          <h2>Дорога к нам</h2>
+          <p class="lead" data-bind="base.address"></p>
+          <div class="route"><b>Последний участок пути</b><span data-bind="base.route"></span></div>
+          <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        </div>
+        <div class="map reveal" id="mapBox"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="bridge to-school reveal">
+          <div>
+            <h2>Школа «Кладовест»</h2>
+            <p>Праздники, обучение, ретриты и вебинары, которые проходят в усадьбе и онлайн.</p>
+          </div>
+          <a class="btn" href="/" data-go="school" data-anchor="s-events">Мероприятия школы</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== ЗАЯВКА (общая) ===================== -->
+  <section class="section" id="zayavka">
+    <div class="wrap">
+      <div class="form-card reveal">
+        <div class="center">
+          <div class="orn"><i></i></div>
+          <h2>Оставить заявку</h2>
+          <p class="lead">Напишите, что вас интересует, — мы свяжемся с вами и ответим на вопросы.</p>
+        </div>
+        <form class="form" id="leadForm" novalidate>
+          <label class="f">Как к вам обращаться *
+            <input name="name" required maxlength="100" autocomplete="name">
+          </label>
+          <label class="f">Телефон, Telegram или WhatsApp *
+            <input name="contact" required maxlength="100" autocomplete="tel">
+          </label>
+          <label class="f full">Что вас интересует
+            <select name="interest" id="interest"></select>
+          </label>
+          <label class="f">Желаемые даты
+            <input name="dates" maxlength="100" placeholder="например, 10–14 мая">
+          </label>
+          <label class="f">Сколько человек
+            <input name="people" inputmode="numeric" maxlength="20">
+          </label>
+          <label class="f full">Комментарий
+            <textarea name="comment" maxlength="2000"></textarea>
+          </label>
+          <div class="hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent full">
+            <input type="checkbox" name="consent" required>
+            <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="/politika" target="_blank">политикой конфиденциальности</a></span>
+          </label>
+          <div class="full form-msg" id="formMsg" role="status"></div>
+          <div class="full"><button class="btn" type="submit" id="formBtn">Отправить заявку</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Кладовест · Белый Яр</h4>
+        <p style="opacity:.8;margin:0">Школа родной Веры и пространство развития и отдыха.</p>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <ul id="footContacts"></ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="/" data-go="school">Школа «Кладовест»</a></li>
+          <li><a href="/baza" data-go="base">Усадьба «Белый Яр»</a></li>
+          <li><a href="#zayavka">Оставить заявку</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> Кладовест</span>
+      <a href="/politika">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="close" type="button" aria-label="Закрыть">&times;</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="/assets/defaults.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.SITE_DEFAULTS;
+  var root = document.documentElement;
+  var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function get(path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, C); }
+  function paras(t) { return String(t || '').split(/\n\s*\n/).filter(Boolean).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
+  function safeUrl(u) { return /^(https?:\/\/|\/)/i.test(u || '') ? u : ''; }
+
+  /* ---------- Переключение разделов ---------- */
+  var NAV = {
+    school: [['#s-about','О школе'],['#s-directions','Направления'],['#s-events','Мероприятия']],
+    base: [['#b-about','О месте'],['#b-purposes','Для чего'],['#b-route','Как добраться']]
+  };
+  var TITLES = {
+    school: 'Кладовест — Школа родной Веры',
+    base: 'Усадьба «Белый Яр» — пространство развития и отдыха'
+  };
+
+  function movePill() {
+    var active = $('.switch button[aria-pressed="true"]');
+    var pill = $('.switch .pill');
+    if (!active || !pill) return;
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (active.offsetLeft - 4) + 'px)';
+  }
+
+  function setSection(name, opts) {
+    opts = opts || {};
+    if (name !== 'base') name = 'school';
+    root.setAttribute('data-section', name);
+    $$('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.go === name)); });
+    $('#brandName').textContent = name === 'base' ? 'Белый Яр' : 'Кладовест';
+    $('#navLinks').innerHTML = NAV[name].map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('');
+    document.title = TITLES[name];
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = name === 'base' ? '#F8F7F1' : '#FDFCF8';
+    var path = name === 'base' ? '/baza' : '/';
+    if (opts.push && location.pathname !== path) history.pushState({ s: name }, '', path);
+    var sel = $('#interest');
+    if (sel && !sel.dataset.touched) sel.value = name === 'base' ? 'Проживание и отдых в усадьбе' : 'Обучение в школе';
+    movePill();
+    observeReveal();
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    setSection(a.dataset.go, { push: true });
+    var anchor = a.dataset.anchor && document.getElementById(a.dataset.anchor);
+    if (anchor) setTimeout(function () { anchor.scrollIntoView(); }, 30);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('popstate', function () { setSection(location.pathname.indexOf('/baza') === 0 ? 'base' : 'school'); });
+  window.addEventListener('resize', movePill);
+
+  /* ---------- Отрисовка контента ---------- */
+  function fmtDate(ev) {
+    if (!ev.date) return { day: '—', rest: 'дата уточняется' };
+    var d = new Date(ev.date + 'T00:00:00');
+    if (isNaN(d)) return { day: '—', rest: esc(ev.date) };
+    var rest = MONTHS[d.getMonth()];
+    if (ev.dateEnd) {
+      var e = new Date(ev.dateEnd + 'T00:00:00');
+      if (!isNaN(e)) return { day: d.getDate() + '–' + e.getDate(), rest: e.getMonth() === d.getMonth() ? rest : rest + ' – ' + MONTHS[e.getMonth()] };
+    }
+    return { day: String(d.getDate()), rest: rest };
+  }
+
+  function upcomingEvents() {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return (C.events || []).filter(function (ev) {
+      if (ev.published === false) return false;
+      var end = ev.dateEnd || ev.date;
+      if (!end) return true;
+      var d = new Date(end + 'T00:00:00');
+      return isNaN(d) || d >= today;
+    }).sort(function (a, b) { return (a.date || '9999').localeCompare(b.date || '9999'); });
+  }
+
+  function gallery(el, section, items) {
+    items = (items || []).filter(function (g) { return safeUrl(g.url); });
+    $(section).hidden = !items.length;
+    el.innerHTML = items.map(function (g) {
+      return '<button type="button" data-full="' + esc(g.url) + '" data-cap="' + esc(g.caption || '') + '"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.caption || 'Фотография') + '"></button>';
+    }).join('');
+  }
+
+  function render() {
+    $$('[data-bind]').forEach(function (el) { el.textContent = get(el.dataset.bind) || ''; });
+    $$('[data-bind-paras]').forEach(function (el) { el.innerHTML = paras(get(el.dataset.bindParas)); });
+
+    $('#topics').innerHTML = (C.school.topics || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('#directions').innerHTML = (C.school.directions || []).map(function (d, i) {
+      return '<div class="card reveal"><div class="num">0' + (i + 1) + '</div><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div>';
+    }).join('');
+    $('#purposes').innerHTML = (C.base.purposes || []).map(function (d, i) {
+      return '<div class="card reveal"><div class="num">0' + (i + 1) + '</div><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div>';
+    }).join('');
+
+    var evs = upcomingEvents();
+    $('#events').innerHTML = evs.length ? evs.map(function (ev) {
+      var dt = fmtDate(ev);
+      var fmt = ev.format === 'online' ? 'Онлайн' : 'Очно';
+      return '<article class="event reveal">' +
+        '<div class="date"><b>' + esc(dt.day) + '</b><span>' + esc(dt.rest) + '</span></div>' +
+        '<div><div class="meta"><span class="tag' + (ev.sample ? ' sample' : '') + '">' + (ev.sample ? 'Пример' : fmt) + '</span>' +
+        (ev.place ? '<span>' + esc(ev.place) + '</span>' : '') + (ev.price ? '<span>' + esc(ev.price) + '</span>' : '') + '</div>' +
+        '<h3>' + esc(ev.title) + '</h3><p>' + esc(ev.description) + '</p></div>' +
+        '<div><button class="btn small" type="button" data-signup="' + esc(ev.title) + '">Записаться</button></div>' +
+        '</article>';
+    }).join('') : '<div class="empty">Скоро здесь появятся новые мероприятия. Чтобы не пропустить — подписывайтесь на наш Telegram.</div>';
+
+    var mentors = (C.school.mentors || []).filter(function (m) { return m.name; });
+    $('#s-mentors').hidden = !mentors.length;
+    $('#mentors').innerHTML = mentors.map(function (m) {
+      var ph = safeUrl(m.photo);
+      return '<div class="mentor reveal"><div class="ph"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '></div><div class="in"><h3>' + esc(m.name) + '</h3>' +
+        (m.role ? '<div class="role">' + esc(m.role) + '</div>' : '') + '<p>' + esc(m.text) + '</p></div></div>';
+    }).join('');
+
+    gallery($('#schoolGallery'), '#s-gallery', C.school.gallery);
+    gallery($('#baseGallery'), '#b-gallery', C.base.gallery);
+
+    // Фон первого экрана базы: первое фото галереи, если оно есть
+    var heroPhoto = (C.base.gallery || []).filter(function (g) { return safeUrl(g.url); })[0];
+    $('#baseHeroBg').style.backgroundImage = heroPhoto ? 'url("' + heroPhoto.url.replace(/"/g, '') + '")' : '';
+    $('#baseHills').style.display = heroPhoto ? 'none' : '';
+
+    var q = encodeURIComponent(C.base.mapQuery || C.base.address || '');
+    $('#mapLink').href = 'https://yandex.ru/maps/?text=' + q;
+    $('#mapBox').innerHTML = '<iframe loading="lazy" title="Карта" src="https://yandex.ru/map-widget/v1/?text=' + q + '&z=12"></iframe>';
+
+    var opts = ['Проживание и отдых в усадьбе', 'Аренда усадьбы под мероприятие', 'Обучение в школе']
+      .concat(evs.filter(function (e) { return !e.sample; }).map(function (e) { return 'Мероприятие: ' + e.title; }))
+      .concat(['Другое']);
+    var sel = $('#interest');
+    var cur = sel.value;
+    sel.innerHTML = opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('');
+    if (cur && opts.indexOf(cur) >= 0) sel.value = cur;
+
+    var c = C.contacts || {};
+    var items = [];
+    if (c.phone) items.push('<li><a href="tel:' + esc(c.phone.replace(/[^+\d]/g, '')) + '">' + esc(c.phone) + '</a></li>');
+    if (c.email) items.push('<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li>');
+    if (safeUrl(c.telegram)) items.push('<li><a href="' + esc(c.telegram) + '" target="_blank" rel="noopener">' + esc(c.telegramLabel || 'Telegram') + '</a></li>');
+    if (safeUrl(c.vkGroup)) items.push('<li><a href="' + esc(c.vkGroup) + '" target="_blank" rel="noopener">Группа ВКонтакте</a></li>');
+    if (safeUrl(c.vkPersonal)) items.push('<li><a href="' + esc(c.vkPersonal) + '" target="_blank" rel="noopener">Страница ВКонтакте «Белый Яр»</a></li>');
+    $('#footContacts').innerHTML = items.join('');
+
+    observeReveal();
+  }
+
+  /* ---------- Запись на мероприятие ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-signup]');
+    if (!b) return;
+    var sel = $('#interest');
+    var val = 'Мероприятие: ' + b.dataset.signup;
+    if (!Array.prototype.some.call(sel.options, function (o) { return o.value === val; })) val = 'Обучение в школе';
+    sel.value = val; sel.dataset.touched = '1';
+    $('#zayavka').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { $('#leadForm [name="name"]').focus({ preventScroll: true }); }, 600);
+  });
+  $('#interest').addEventListener('change', function () { this.dataset.touched = '1'; });
+
+  /* ---------- Галерея: просмотр ---------- */
+  var lb = $('#lightbox');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.gallery button');
+    if (!b) return;
+    $('img', lb).src = b.dataset.full;
+    $('p', lb).textContent = b.dataset.cap || '';
+    if (lb.showModal) lb.showModal();
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.close')) lb.close(); });
+
+  /* ---------- Форма заявки ---------- */
+  var form = $('#leadForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('#formMsg'), btn = $('#formBtn');
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.consent = form.consent.checked;
+    msg.className = 'full form-msg';
+    if (!data.name || !data.contact) { msg.textContent = 'Пожалуйста, укажите имя и контакт для связи.'; msg.className += ' err'; return; }
+    if (!data.consent) { msg.textContent = 'Нужно согласие на обработку персональных данных.'; msg.className += ' err'; return; }
+    btn.disabled = true; btn.textContent = 'Отправляем...';
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка'); return j; }); })
+      .then(function () {
+        form.reset();
+        msg.textContent = 'Спасибо! Заявка отправлена, мы скоро с вами свяжемся.';
+        msg.className += ' ok';
+      })
+      .catch(function (err) {
+        msg.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Не удалось отправить. Напишите нам напрямую — контакты внизу страницы.';
+        msg.className += ' err';
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+
+  /* ---------- Появление блоков ---------- */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 }) : null;
+  function observeReveal() {
+    $$('.reveal:not(.in)').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+  }
+
+  /* ---------- Старт ---------- */
+  $('#year').textContent = new Date().getFullYear();
+  var start = (location.pathname.indexOf('/baza') === 0 || /[?&]s=baza/.test(location.search) || location.hash === '#baza') ? 'base' : 'school';
+  render();
+  setSection(start);
+  requestAnimationFrame(movePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+  fetch('/api/content', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (data) { if (data && data.school && data.base) { C = data; render(); } })
+    .catch(function () { /* остаёмся на контенте по умолчанию */ });
+})();
+</script>
+</body>
+</html>
