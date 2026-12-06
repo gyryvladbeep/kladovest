@@ -276,9 +276,11 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         eventsList()) + '</div>';
     } else if (tab === 'base') {
       m.innerHTML = '<div class="panel">' +
-        box('Первый экран', 'На компьютере фоном идёт видео об усадьбе, на телефоне и пока видео загружается — это фото.',
+        box('Первый экран', '',
           '<div class="row">' + field('Название', 'base.name') + field('Подзаголовок', 'base.subtitle') + '</div>' +
-          field('Статус (плашка над названием)', 'base.status') + field('Короткое описание', 'base.heroText', { area: true }) + heroPhoto()) +
+          field('Статус (плашка над названием)', 'base.status') + field('Короткое описание', 'base.heroText', { area: true }) +
+          '<div class="f" style="font-size:14px;font-weight:600;color:var(--muted)">Фото на фоне — плавно сменяют друг друга по порядку. Лучше горизонтальные.</div>' +
+          photoGrid('base.heroSlides')) +
         box('О месте', 'Пустая строка между абзацами делает новый абзац.',
           field('Заголовок', 'base.aboutTitle') + field('Текст', 'base.aboutText', { area: true, tall: true })) +
         box('Где жить', 'Карточки домиков. Нажатие на фото на сайте открывает весь альбом.',
@@ -322,12 +324,6 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     }).join('');
     var blank = { title: '', text: '', features: '', photos: [] };
     return html + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>' + esc(addLabel) + '</button></div>';
-  }
-
-  function heroPhoto() {
-    var u = C.base.heroImage || '';
-    return (u ? '<div class="photos" style="grid-template-columns:minmax(0,360px)"><div class="photo"><img src="' + esc(thumb(u)) + '" alt=""></div></div>' : '<p class="hint">Фото не выбрано.</p>') +
-      '<div><label class="btn upload">Заменить фото<input type="file" accept="image/*" data-upload-single="base.heroImage"></label> <span class="hint" data-progress="base.heroImage"></span></div>';
   }
 
   function eventsList() {

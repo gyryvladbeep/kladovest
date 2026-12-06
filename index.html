@@ -248,9 +248,11 @@ dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%)
 
 /* ====== УСАДЬБА ====== */
 .hero-base{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2F4424}
-.hero-base .bg,.hero-base video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
-.hero-base video{opacity:0;transition:opacity 1.2s ease}
-.hero-base video.on{opacity:1}
+.slides{position:absolute;inset:0;overflow:hidden}
+.slides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.02);transition:opacity 2.5s ease-in-out;will-change:opacity,transform}
+.slides .sl.on{opacity:1;animation:kenburns 10s linear forwards}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.slides .sl.on{animation:none}}
 .hero-base::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,22,12,.55) 0%,rgba(16,22,12,0) 65%),linear-gradient(180deg,rgba(16,22,12,.35) 0%,rgba(16,22,12,.05) 35%,rgba(16,22,12,.72) 100%)}
 
 /* Карточки домиков и пространств с фотоальбомом */
@@ -468,8 +470,7 @@ footer a:hover{text-decoration:underline}
   <!-- ===================== УСАДЬБА ===================== -->
   <div class="page" id="base">
     <section class="hero-base">
-      <div class="bg" id="baseHeroBg"></div>
-      <video id="baseHeroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="slides" id="baseSlides" aria-hidden="true"></div>
       <div class="wrap in">
         <span class="badge" data-bind="base.status"></span>
         <p class="sub" data-bind="base.subtitle"></p>
@@ -666,8 +667,7 @@ footer a:hover{text-decoration:underline}
     if (opts.push && location.pathname !== path) history.pushState({ s: name }, '', path);
     movePill();
     observeReveal();
-    var hv = $('#baseHeroVideo');
-    if (hv && hv.getAttribute('src')) { if (name === 'base') { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }
+    if (name === 'base') startSlides(); else stopSlides();
   }
 
   document.addEventListener('click', function (e) {
@@ -786,9 +786,9 @@ footer a:hover{text-decoration:underline}
     $('#b-spaces').hidden = !(C.base.spaces || []).length;
 
     // Первый экран усадьбы: фото (и видео на больших экранах)
-    var heroImg = safeUrl(C.base.heroImage) || (photosOf(C.base.gallery)[0] || {}).url || '';
-    $('#baseHeroBg').style.backgroundImage = heroImg ? 'url("' + heroImg.replace(/"/g, '') + '")' : '';
-    setupHeroVideo(safeUrl(C.base.heroVideo));
+    var slides = photosOf(C.base.heroSlides);
+    if (!slides.length) slides = photosOf(C.base.gallery).slice(0, 1);
+    setupSlides(slides.map(function (p) { return p.url; }));
 
     var q = encodeURIComponent(C.base.mapQuery || C.base.address || '');
     $('#mapLink').href = 'https://yandex.ru/maps/?text=' + q;
@@ -817,19 +817,41 @@ footer a:hover{text-decoration:underline}
     observeReveal();
   }
 
-  /* ---------- Видео на первом экране усадьбы ---------- */
-  function setupHeroVideo(src) {
-    var v = $('#baseHeroVideo');
-    var conn = navigator.connection || {};
-    var allowed = src && window.matchMedia('(min-width:700px)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !conn.saveData;
-    if (!allowed) { v.removeAttribute('src'); v.classList.remove('on'); return; }
-    if (v.getAttribute('src') !== src) {
-      v.src = src;
-      v.oncanplay = function () { v.classList.add('on'); };
-    }
-    if (root.getAttribute('data-section') === 'base') { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  /* ---------- Слайд-шоу на первом экране усадьбы ---------- */
+  var SLIDE_MS = 7000;                 // сколько показывается одно фото
+  var sl = { urls: [], i: 0, timer: null, els: [] };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setupSlides(urls) {
+    if (urls.join('|') === sl.urls.join('|')) return;
+    stopSlides();
+    var box = $('#baseSlides');
+    sl.urls = urls; sl.i = 0;
+    box.innerHTML = urls.map(function () { return '<div class="sl"></div>'; }).join('');
+    sl.els = $$('.sl', box);
+    load(0); load(1);
+    if (sl.els[0]) sl.els[0].classList.add('on');
+    if (root.getAttribute('data-section') === 'base') startSlides();
   }
+  function load(i) {
+    var el = sl.els[i % sl.els.length];
+    if (el && !el.style.backgroundImage) el.style.backgroundImage = 'url("' + sl.urls[i % sl.urls.length].replace(/"/g, '') + '")';
+  }
+  function nextSlide() {
+    if (sl.els.length < 2) return;
+    var prev = sl.els[sl.i];
+    sl.i = (sl.i + 1) % sl.els.length;
+    var cur = sl.els[sl.i];
+    load(sl.i); load(sl.i + 1);         // заранее подгружаем следующее фото
+    sl.els.forEach(function (e) { e.style.zIndex = e === cur ? 2 : (e === prev ? 1 : 0); });
+    cur.classList.remove('on'); void cur.offsetWidth; cur.classList.add('on');
+    setTimeout(function () { if (prev !== sl.els[sl.i]) prev.classList.remove('on'); }, 2600);
+  }
+  function startSlides() {
+    if (sl.timer || reduceMotion || sl.els.length < 2) return;
+    sl.timer = setInterval(function () { if (!document.hidden) nextSlide(); }, SLIDE_MS);
+  }
+  function stopSlides() { clearInterval(sl.timer); sl.timer = null; }
 
   /* ---------- Просмотр фото с листанием ---------- */
   var lb = $('#lightbox'), cur = { id: '', i: 0 };
