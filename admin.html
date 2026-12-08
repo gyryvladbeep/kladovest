@@ -230,7 +230,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       return '<div class="item"><div class="item-head"><input data-path="' + list + '.' + i + '" value="' + esc(s) + '" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px">' + itemTools(list, i, arr.length) + '</div></div>';
     }).join('') + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'""\'>' + esc(addLabel) + '</button></div>';
   }
-  function thumb(u) { return /^\/assets\/baza\/[^/]+\.webp$/.test(u || '') && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
+  function thumb(u) { return /^\/assets\/(baza|school)\/[^/]+\.webp$/.test(u || '') && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
   function photoList(list, title, hint) {
     return box(title, hint, photoGrid(list));
   }
@@ -263,6 +263,8 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
           field('Заголовок блока', 'school.topicsTitle') +
           cardList('school.topics', 'Тема', [['Название', 'title'], ['Короткое описание', 'text', { area: true }]], 'Добавить тему', { title: '', text: '' })) +
         box('Большая цитата', 'Крупный текст на фоне с книгами и рекой.', field('Цитата', 'school.slogan', { area: true })) +
+        box('Карусель фотографий', 'Листается сама каждые 6 секунд. Порядок меняйте стрелками, подпись необязательна. Лучше горизонтальные фото. Если удалить все фото, блок исчезнет с сайта.',
+          field('Заголовок блока', 'school.carouselTitle') + photoGrid('school.carousel')) +
         box('Направления', 'Карточки «Праздники», «Обучение» и т. д.',
           cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
         box('Наставники', 'Блок появится на сайте, когда будет добавлен хотя бы один наставник. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
@@ -298,7 +300,6 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       C.photos.mentors = C.photos.mentors || [];
       m.innerHTML = '<div class="panel">' +
         photoList('base.gallery', 'Общая галерея усадьбы', 'Показывается внизу раздела усадьбы. Фото домиков и пространств меняются на вкладке «Усадьба». Порядок меняйте стрелками.') +
-        photoList('school.gallery', 'Фотографии школы (праздники, встречи)', 'Показываются в блоке «Как это было».') +
         photoList('photos.mentors', 'Для наставников', 'Загрузите фото, нажмите на него правой кнопкой и выберите «Копировать адрес изображения», затем вставьте ссылку в карточку наставника.') +
         '</div>';
     } else if (tab === 'contacts') {

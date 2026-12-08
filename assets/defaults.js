@@ -47,7 +47,17 @@ root.SITE_DEFAULTS = {
       { title: 'Вебинары', text: 'Онлайн-встречи для тех, кто живёт далеко или хочет начать знакомство из дома.' }
     ],
     mentors: [],
-    gallery: [],
+    carouselTitle: 'Атмосфера школы',
+    // Карусель фотографий на странице школы (порядок = порядок показа)
+    carousel: [
+      { url: '/assets/school/circle.webp', caption: 'Круг и живое слово' },
+      { url: '/assets/school/idol.webp', caption: 'Родные праздники и обряды' },
+      { url: '/assets/elder.webp', caption: 'Передаём мудрость Предков детям' },
+      { url: '/assets/baza/7213.webp', caption: 'Поляна для обрядов в усадьбе «Белый Яр»' },
+      { url: '/assets/baza/6691.webp', caption: 'Зал для практик' },
+      { url: '/assets/school/harmony.webp', caption: 'В ладу с природой' },
+      { url: '/assets/school/book-star.webp', caption: 'Хранилище древних знаний' }
+    ],
     placeTitle: 'Где проходят живые встречи',
     placeText:
       'Очные праздники, ретриты и погружения проходят в нашей усадьбе «Белый Яр» — на поляне Солнечной в поселении Ведруссия, Краснодарский край.'

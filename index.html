@@ -153,7 +153,7 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .motto{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(22px,2.4vw,28px);color:var(--accent)}
 
 /* Темы */
-.topics-sec{background:var(--bg-2)}
+.topics-sec{background:linear-gradient(rgba(243,232,208,.9),rgba(243,232,208,.95)),url('/assets/school/book-star.webp') center/cover no-repeat}
 .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
 @media (max-width:1000px){.topics{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.topics{grid-template-columns:1fr}}
@@ -165,12 +165,19 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .topic p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
 
 /* Лозунг */
-.slogan{position:relative;min-height:min(78vh,640px);display:grid;place-items:center;text-align:center;color:#FFF6DE;background:url('/assets/books.webp') center/cover no-repeat;overflow:hidden}
-.slogan::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,38,.55),rgba(7,13,38,.35) 45%,rgba(7,13,38,.8))}
-@media (hover:hover) and (min-width:1024px){.slogan{background-attachment:fixed}}
-.slogan .in{position:relative;padding:80px 0}
-.slogan blockquote{margin:0 auto;max-width:920px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(32px,5vw,62px);line-height:1.15;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.slogan .motto2{margin-top:30px;font-family:var(--display);letter-spacing:.3em;text-transform:uppercase;font-size:clamp(13px,1.5vw,16px);color:var(--gold-l)}
+.slogan{position:relative;min-height:min(80vh,680px);display:flex;align-items:center;background:url('/assets/school/harmony.webp') 30% center/cover no-repeat;overflow:hidden}
+.slogan::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,222,0) 30%,rgba(255,246,222,.55) 58%,rgba(255,246,222,.72) 100%)}
+.slogan .slogan-in{position:relative;padding:80px 0;display:flex;justify-content:flex-end}
+.slogan .txt{width:min(620px,58%);text-align:center}
+.slogan .orn{color:var(--gold-d)}
+.slogan blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(30px,3.9vw,54px);line-height:1.12;background:linear-gradient(180deg,#6E4A10,#3B2808);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(255,246,222,.9))}
+.slogan .motto2{margin-top:26px;font-family:var(--display);letter-spacing:.22em;text-transform:uppercase;font-size:clamp(13px,1.4vw,16px);color:#6B4A12;font-weight:600}
+@media (max-width:760px){
+  .slogan{align-items:flex-end;min-height:640px;background-position:22% center}
+  .slogan::before{background:linear-gradient(180deg,rgba(255,246,222,0) 25%,rgba(255,246,222,.78) 62%,rgba(255,246,222,.92) 100%)}
+  .slogan .slogan-in{justify-content:center;padding:60px 0 48px}
+  .slogan .txt{width:100%}
+}
 
 /* Направления */
 .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
@@ -186,8 +193,8 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .dir p{margin:0;color:var(--muted);font-size:16px}
 
 /* Мероприятия */
-.events-sec{background:url('/assets/cosmos.webp') center top/cover no-repeat,var(--night)}
-.events-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,38,.35),rgba(7,13,38,.82) 55%,var(--night))}
+.events-sec{background:url('/assets/school/circle.webp') center 35%/cover no-repeat,var(--night)}
+.events-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,38,.5) 0%,rgba(7,13,38,.78) 45%,rgba(7,13,38,.94) 80%,var(--night))}
 .events-sec .wrap{position:relative}
 .events{display:grid;gap:18px;margin-top:48px}
 .event{display:grid;grid-template-columns:130px 1fr auto;gap:28px;align-items:center;padding:24px 28px;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(245,217,140,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,transform .3s,background .3s}
@@ -235,9 +242,31 @@ dialog.lightbox .nav.next::before{transform:translateX(-3px) rotate(45deg)}
 dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:14px;font-weight:600}
 @media (max-width:640px){dialog.lightbox .nav{top:auto;bottom:18px;margin:0}}
 
+/* Карусель фото школы */
+.carousel-sec{overflow:hidden}
+.c-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(20px,calc((100vw - 900px)/2)) 10px;margin-top:44px;-webkit-overflow-scrolling:touch}
+.c-track::-webkit-scrollbar{display:none}
+.c-slide{all:unset;box-sizing:border-box;flex:0 0 min(900px,84vw);scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:var(--bg-2);cursor:pointer;opacity:.45;transform:scale(.94);transition:opacity .8s ease,transform .8s ease,box-shadow .8s ease}
+.c-slide.on{opacity:1;transform:none;cursor:zoom-in;box-shadow:0 30px 60px -30px rgba(60,35,5,.6)}
+.c-slide img{width:100%;height:100%;object-fit:cover}
+.c-slide .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 22px;background:linear-gradient(180deg,transparent,rgba(7,13,38,.75));color:#FFF6DE;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(19px,2.2vw,26px);text-align:left;opacity:0;transform:translateY(8px);transition:opacity .8s .2s,transform .8s .2s}
+.c-slide.on .cap{opacity:1;transform:none}
+@media (max-width:640px){.c-slide{flex-basis:86vw;aspect-ratio:4/3;border-radius:20px}.c-slide .cap{padding:40px 18px 14px}}
+.c-ctrl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:22px}
+.c-btn{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--gold-d);transition:background .25s,color .25s}
+.c-btn:hover{background:var(--gold-grad);color:#2A1B05;border-color:transparent}
+.c-btn::before{content:"";width:11px;height:11px;border-top:2px solid currentColor;border-right:2px solid currentColor}
+.c-btn.prev::before{transform:translateX(3px) rotate(-135deg)}
+.c-btn.next::before{transform:translateX(-3px) rotate(45deg)}
+.c-dots{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.c-dots button{all:unset;width:9px;height:9px;border:1.5px solid var(--gold);transform:rotate(45deg);cursor:pointer;transition:background .3s}
+.c-dots button.on{background:var(--gold)}
+
 /* Переходы между разделами */
 .bridge{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:clamp(32px,5vw,56px);border-radius:30px;color:#fff;overflow:hidden;background:linear-gradient(120deg,#2F4424,#5D7A45 60%,#8C9A63)}
 .bridge::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:1.5px solid rgba(255,255,255,.18);transform:rotate(45deg)}
+.bridge:not(.to-school){background:linear-gradient(110deg,rgba(26,40,18,.94) 0%,rgba(40,60,30,.82) 50%,rgba(40,60,30,.35) 100%),url('/assets/school/idol.webp') center 30%/cover no-repeat}
+.bridge:not(.to-school)::after{display:none}
 .bridge.to-school{background:linear-gradient(120deg,var(--night),var(--night-3))}
 .bridge.to-school::after{border-color:rgba(245,217,140,.25)}
 .bridge h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:.3em}
@@ -405,10 +434,12 @@ footer a:hover{text-decoration:underline}
     </section>
 
     <section class="slogan" aria-label="Девиз школы">
-      <div class="wrap in reveal">
-        <div class="orn"><i></i></div>
-        <blockquote data-bind="school.slogan"></blockquote>
-        <div class="motto2" data-bind="school.motto"></div>
+      <div class="wrap slogan-in">
+        <div class="txt reveal">
+          <div class="orn"><i></i></div>
+          <blockquote data-bind="school.slogan"></blockquote>
+          <div class="motto2" data-bind="school.motto"></div>
+        </div>
       </div>
     </section>
 
@@ -419,6 +450,21 @@ footer a:hover{text-decoration:underline}
           <h2>Направления</h2>
         </div>
         <div class="dirs" id="directions"></div>
+      </div>
+    </section>
+
+    <section class="section alt carousel-sec" id="s-carousel" hidden>
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="orn"><i></i></div>
+          <h2 data-bind="school.carouselTitle"></h2>
+        </div>
+      </div>
+      <div class="c-track" id="cTrack" aria-roledescription="карусель"></div>
+      <div class="c-ctrl">
+        <button class="c-btn prev" type="button" aria-label="Предыдущее фото"></button>
+        <div class="c-dots" id="cDots"></div>
+        <button class="c-btn next" type="button" aria-label="Следующее фото"></button>
       </div>
     </section>
 
@@ -440,16 +486,6 @@ footer a:hover{text-decoration:underline}
           <h2>Наставники</h2>
         </div>
         <div class="mentors" id="mentors"></div>
-      </div>
-    </section>
-
-    <section class="section alt" id="s-gallery" hidden>
-      <div class="wrap">
-        <div class="center reveal">
-          <div class="orn"><i></i></div>
-          <h2>Как это было</h2>
-        </div>
-        <div class="gallery" id="schoolGallery"></div>
       </div>
     </section>
 
@@ -707,7 +743,7 @@ footer a:hover{text-decoration:underline}
   }
 
   // Уменьшенная копия для превью (есть у фото из assets/baza)
-  function thumb(u) { return /^\/assets\/baza\/[^/]+\.webp$/.test(u) && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
+  function thumb(u) { return /^\/assets\/(baza|school)\/[^/]+\.webp$/.test(u) && !/-s\.webp$/.test(u) ? u.replace(/\.webp$/, '-s.webp') : u; }
   var ALBUMS = {}; // id альбома -> [{url, caption}]
 
   function photosOf(list) { return (list || []).filter(function (g) { return g && safeUrl(g.url); }); }
@@ -778,7 +814,7 @@ footer a:hover{text-decoration:underline}
         (m.role ? '<div class="role">' + esc(m.role) + '</div>' : '') + '<p>' + esc(m.text) + '</p></div></div>';
     }).join('');
 
-    gallery($('#schoolGallery'), '#s-gallery', C.school.gallery, 'sg');
+    renderCarousel(photosOf(C.school.carousel));
     gallery($('#baseGallery'), '#b-gallery', C.base.gallery, 'bg');
     albums($('#stay'), C.base.stay, 'st', 'Все фото домика');
     albums($('#spaces'), C.base.spaces, 'sp', 'Смотреть фото');
@@ -852,6 +888,67 @@ footer a:hover{text-decoration:underline}
     sl.timer = setInterval(function () { if (!document.hidden) nextSlide(); }, SLIDE_MS);
   }
   function stopSlides() { clearInterval(sl.timer); sl.timer = null; }
+
+  /* ---------- Карусель фото школы ---------- */
+  var CAR_MS = 6000;                    // автопрокрутка, мс
+  var car = { i: 0, timer: null, pausedUntil: 0, visible: false };
+  function renderCarousel(items) {
+    $('#s-carousel').hidden = !items.length;
+    ALBUMS.sc = items;
+    $('#cTrack').innerHTML = items.map(function (p, i) {
+      return '<button class="c-slide' + (i === 0 ? ' on' : '') + '" type="button" data-album="sc" data-i="' + i + '" aria-label="Фото ' + (i + 1) + ' из ' + items.length + '">' +
+        '<img src="' + esc(p.url) + '" alt="' + esc(p.caption || 'Фотография') + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+        (p.caption ? '<span class="cap">' + esc(p.caption) + '</span>' : '') + '</button>';
+    }).join('');
+    $('#cDots').innerHTML = items.length > 1 ? items.map(function (p, i) { return '<button type="button" data-dot="' + i + '" aria-label="К фото ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : '') + '></button>'; }).join('') : '';
+    $$('.c-btn').forEach(function (b) { b.hidden = items.length < 2; });
+    car.i = 0;
+    $('#cTrack').scrollLeft = 0;
+  }
+  function slides() { return $$('#cTrack .c-slide'); }
+  function goSlide(i, smooth) {
+    var sl = slides(); if (!sl.length) return;
+    car.i = (i + sl.length) % sl.length;
+    var t = $('#cTrack'), el = sl[car.i];
+    t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.clientWidth) / 2, behavior: smooth === false || reduceMotion ? 'auto' : 'smooth' });
+    mark();
+  }
+  function mark() {
+    slides().forEach(function (s, k) { s.classList.toggle('on', k === car.i); });
+    $$('#cDots button').forEach(function (d, k) { d.classList.toggle('on', k === car.i); });
+  }
+  var scrollRaf = null;
+  $('#cTrack').addEventListener('scroll', function () {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function () {
+      scrollRaf = null;
+      var t = $('#cTrack'), mid = t.scrollLeft + t.clientWidth / 2, best = 0, bd = Infinity;
+      slides().forEach(function (s, k) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      if (best !== car.i) { car.i = best; mark(); }
+    });
+  }, { passive: true });
+  function userTouched() { car.pausedUntil = Date.now() + 12000; }
+  // Нажатие на боковой слайд прокручивает к нему, на центральный — открывает просмотр
+  $('#cTrack').addEventListener('click', function (e) {
+    var s = e.target.closest('.c-slide'); if (!s) return;
+    userTouched();
+    var k = slides().indexOf(s);
+    if (k !== car.i) { e.stopPropagation(); goSlide(k); }
+  });
+  $('#cTrack').addEventListener('pointerdown', userTouched, { passive: true });
+  $('#cTrack').addEventListener('mouseenter', function () { car.pausedUntil = Infinity; });
+  $('#cTrack').addEventListener('mouseleave', function () { car.pausedUntil = Date.now() + 3000; });
+  $('.c-btn.prev').addEventListener('click', function () { userTouched(); goSlide(car.i - 1); });
+  $('.c-btn.next').addEventListener('click', function () { userTouched(); goSlide(car.i + 1); });
+  $('#cDots').addEventListener('click', function (e) { var d = e.target.closest('[data-dot]'); if (d) { userTouched(); goSlide(Number(d.dataset.dot)); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { car.visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe($('#s-carousel'));
+  }
+  setInterval(function () {
+    if (reduceMotion || document.hidden || !car.visible || Date.now() < car.pausedUntil) return;
+    if (root.getAttribute('data-section') !== 'school' || slides().length < 2 || (lb && lb.open)) return;
+    goSlide(car.i + 1);
+  }, CAR_MS);
 
   /* ---------- Просмотр фото с листанием ---------- */
   var lb = $('#lightbox'), cur = { id: '', i: 0 };
