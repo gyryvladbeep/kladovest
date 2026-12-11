@@ -99,6 +99,8 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     <nav class="tabs" id="tabs">
       <button data-tab="school" class="on">Школа</button>
       <button data-tab="events">Мероприятия</button>
+      <button data-tab="shop">Магазин</button>
+      <button data-tab="reviews">Отзывы</button>
       <button data-tab="base">Усадьба</button>
       <button data-tab="photos">Фотографии</button>
       <button data-tab="contacts">Контакты</button>
@@ -265,13 +267,25 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         box('Большая цитата', 'Крупный текст на фоне с книгами и рекой.', field('Цитата', 'school.slogan', { area: true })) +
         box('Карусель фотографий', 'Листается сама каждые 6 секунд. Порядок меняйте стрелками, подпись необязательна. Лучше горизонтальные фото. Если удалить все фото, блок исчезнет с сайта.',
           field('Заголовок блока', 'school.carouselTitle') + photoGrid('school.carousel')) +
-        box('Направления', 'Карточки «Праздники», «Обучение» и т. д.',
-          cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
-        box('Наставники', 'Блок появится на сайте, когда будет добавлен хотя бы один наставник. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
-          cardList('school.mentors', 'Наставник', [['Имя', 'name'], ['Кто это (например, «Основатель школы»)', 'role'], ['О наставнике', 'text', { area: true }], ['Ссылка на фото', 'photo', { ph: 'https://...' }]], 'Добавить наставника', { name: '', role: '', text: '', photo: '' })) +
+        box('Услуги', 'Пункт меню «Услуги». Карточки «Праздники», «Обучение» и т. д.',
+          field('Заголовок блока', 'school.servicesTitle') + cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
+        box('О нас: кто мы', 'Карточки людей под блоком «О школе» (пункт меню «О нас»). Блок появится на сайте, когда будет добавлен хотя бы один человек. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
+          field('Заголовок блока', 'school.mentorsTitle') + cardList('school.mentors', 'Наставник', [['Имя', 'name'], ['Кто это (например, «Основатель школы»)', 'role'], ['О наставнике', 'text', { area: true }], ['Ссылка на фото', 'photo', { ph: 'https://...' }]], 'Добавить наставника', { name: '', role: '', text: '', photo: '' })) +
+        box('Праздники', 'Пункт меню «Праздники». Праздники годового круга; конкретные даты встреч добавляйте на вкладке «Мероприятия».',
+          field('Заголовок блока', 'school.holidaysTitle') + field('Текст под заголовком', 'school.holidaysText', { area: true }) +
+          cardList('school.holidays', 'Праздник', [['Когда (например, «Летнее солнцестояние»)', 'season'], ['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить праздник', { season: '', title: '', text: '' })) +
         box('Блок про усадьбу', 'Внизу раздела школы — переход к усадьбе.',
           field('Заголовок', 'school.placeTitle') + field('Текст', 'school.placeText', { area: true })) +
         '</div>';
+    } else if (tab === 'shop') {
+      m.innerHTML = '<div class="panel">' +
+        box('Магазин', 'Пункт меню «Магазин». Кнопка «Заказать» ведёт в Telegram (или во ВКонтакте). Если товаров нет, блок и пункт меню скрываются. Пример можно удалить.',
+          field('Заголовок блока', 'school.shopTitle') + field('Текст под заголовком', 'school.shopText', { area: true })) +
+        box('Товары', 'Первое фото — обложка карточки, остальные открываются при нажатии.', shopList()) + '</div>';
+    } else if (tab === 'reviews') {
+      m.innerHTML = '<div class="panel">' +
+        box('Отзывы', 'Пункт меню «Отзывы». Публикуйте только настоящие отзывы и с согласия авторов. Для каждого отзыва выберите, где его показывать. Пример можно удалить.',
+          field('Заголовок блока', 'reviewsTitle') + reviewsList()) + '</div>';
     } else if (tab === 'events') {
       m.innerHTML = '<div class="panel">' + box('Мероприятия',
         'Прошедшие мероприятия скрываются с сайта автоматически на следующий день после окончания. Снимите галочку «Показывать», чтобы временно скрыть мероприятие. Пример можно удалить.',
@@ -325,6 +339,34 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     }).join('');
     var blank = { title: '', text: '', features: '', photos: [] };
     return html + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>' + esc(addLabel) + '</button></div>';
+  }
+
+  function shopList() {
+    var arr = C.school.shop || (C.school.shop = []);
+    var html = arr.map(function (it, i) {
+      var p = 'school.shop.' + i + '.';
+      return '<div class="item"><div class="item-head"><b>' + esc(it.title || 'Новый товар') + '</b>' + itemTools('school.shop', i, arr.length) + '</div>' +
+        '<div class="row">' + field('Название', p + 'title') + field('Цена', p + 'price', { ph: 'например, 1500 ₽ или «Цена по запросу»' }) + '</div>' +
+        field('Описание', p + 'text', { area: true }) +
+        '<label class="check"><input type="checkbox" data-path="' + p + 'published"' + (it.published !== false ? ' checked' : '') + '> Показывать на сайте</label>' +
+        '<div class="f" style="font-size:14px;font-weight:600;color:var(--muted)">Фотографии</div>' + photoGrid(p + 'photos') + '</div>';
+    }).join('');
+    var blank = { title: '', price: '', text: '', photos: [], published: true };
+    return (html || '<p class="hint">Товаров пока нет.</p>') + '<div><button class="btn" type="button" data-add="school.shop" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>Добавить товар</button></div>';
+  }
+
+  function reviewsList() {
+    var arr = C.reviews || (C.reviews = []);
+    var html = arr.map(function (r, i) {
+      var p = 'reviews.' + i + '.', a = r.about || 'both';
+      return '<div class="item"><div class="item-head"><b>' + esc(r.name || 'Новый отзыв') + '</b>' + itemTools('reviews', i, arr.length) + '</div>' +
+        '<div class="row3">' + field('Имя автора', p + 'name') + field('Откуда (необязательно)', p + 'source', { ph: 'например, ВКонтакте, 2025' }) +
+        '<label class="f">Где показывать<select data-path="' + p + 'about">' +
+        [['school', 'Школа'], ['base', 'Усадьба'], ['both', 'Школа и усадьба']].map(function (o) { return '<option value="' + o[0] + '"' + (a === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+        '</select></label></div>' + field('Текст отзыва', p + 'text', { area: true }) + '</div>';
+    }).join('');
+    var blank = { name: '', source: '', about: 'school', text: '' };
+    return (html || '<p class="hint">Отзывов пока нет.</p>') + '<div><button class="btn" type="button" data-add="reviews" data-blank=\'' + esc(JSON.stringify(blank)) + '\' data-top="1">Добавить отзыв</button></div>';
   }
 
   function eventsList() {
