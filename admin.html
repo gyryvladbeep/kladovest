@@ -50,9 +50,19 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media (max-width:700px){.row,.row3{grid-template-columns:1fr}}
 .item{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:#FFFCF5}
-.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item-head input{min-width:0}
 .item-head b{font-size:15px}
-.item-tools{display:flex;gap:6px}
+.item-tools{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:600px){
+  main{padding:16px 12px 80px}
+  .box{padding:16px}
+  .head{padding:10px 12px}
+  .head .right{gap:6px}
+  .status{flex-basis:100%;order:5}
+  .item-head input{flex-basis:100%}
+  .mentor-ph img{width:140px}
+}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:grid}
@@ -142,7 +152,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     if (token) opts.headers.Authorization = 'Bearer ' + token;
     return fetch(path, opts).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.status === 401 && path !== '/api/login') { logout(); throw new Error('Сессия закончилась, войдите заново'); }
+        if (r.status === 401 && path !== '/api/login') { sessionExpired(); throw new Error('Сессия закончилась, войдите заново'); }
         if (!r.ok) throw new Error(j.error || 'Ошибка ' + r.status);
         return j;
       });
@@ -172,7 +182,16 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
   });
   function logout() {
     token = ''; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    C = null; dirty = false;
+    $('#loginErr').textContent = '';
     $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden');
+  }
+  // Сессия истекла посреди работы: просим войти снова, но несохранённые правки держим в памяти
+  function sessionExpired() {
+    token = ''; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    $('#loginErr').textContent = dirty ? 'Сессия закончилась. Войдите снова — ваши несохранённые правки на месте.' : 'Сессия закончилась. Войдите снова.';
+    $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden');
+    var pw = $('#loginForm [name=password]'); pw.value = ''; pw.focus();
   }
   $('#logoutBtn').addEventListener('click', function () {
     if (dirty && !confirmLeave()) return;
@@ -181,7 +200,13 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
   function confirmLeave() { return window.confirm('Есть несохранённые изменения. Выйти без сохранения?'); }
 
   function start() {
-    fetch('/api/content', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    if (C && dirty) {                       // повторный вход после истечения сессии
+      $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+      $('#loginErr').textContent = '';
+      draw(); checkStatus();
+      return;
+    }
+    fetch('/api/content?fresh=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (c) { if (!c || !c.school || !c.base) throw 0; C = c; })
       .catch(function () { C = JSON.parse(JSON.stringify(window.SITE_DEFAULTS)); })
       .then(function () {
@@ -210,7 +235,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     if (storage && storage.redis === false) { s.textContent = 'Не сохранилось: база данных не подключена'; s.className = 'status err'; return; }
     btn.disabled = true; s.textContent = 'Сохраняем...'; s.className = 'status';
     api('/api/content', { method: 'PUT', body: JSON.stringify(C) })
-      .then(function () { dirty = false; s.textContent = 'Сохранено. Изменения уже на сайте'; s.className = 'status ok'; })
+      .then(function () { dirty = false; s.textContent = 'Сохранено. На сайте обновится в течение минуты'; s.className = 'status ok'; })
       .catch(function (err) { s.textContent = 'Не сохранилось: ' + err.message; s.className = 'status err'; })
       .then(function () { btn.disabled = false; });
   });
@@ -470,9 +495,12 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     var el = e.target, p = el.dataset && el.dataset.path;
     if (!p) return;
     setPath(p, el.type === 'checkbox' ? el.checked : el.value);
-    if (p.indexOf('events.') === 0 && p.slice(-6) === '.title') {
-      var head = el.closest('.item') && $('.item-head b', el.closest('.item'));
-      if (head) head.textContent = el.value || 'Новое мероприятие';
+    // Заголовок карточки повторяет её название или имя по мере ввода
+    var item = el.closest('.item');
+    if (item && /\.(title|name)$/.test(p) && item.querySelector('[data-path]') === el) {
+      var head = $('.item-head b', item);
+      if (head && head.dataset.placeholder === undefined) head.dataset.placeholder = head.textContent;
+      if (head) head.textContent = el.value || head.dataset.placeholder;
     }
     markDirty();
   });
@@ -512,7 +540,9 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       img.onload = function () {
         var max = 1800, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
         var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);   // прозрачные области — белые, а не чёрные
+        ctx.drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
         var data = c.toDataURL('image/jpeg', 0.82);
         resolve(data.split(',')[1]);

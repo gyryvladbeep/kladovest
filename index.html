@@ -7,13 +7,17 @@
 <meta name="description" content="Кладовест — Школа родной Веры: пространство древних знаний, праздники, обучение, ретриты и вебинары. Усадьба «Белый Яр» — пространство развития и отдыха в Краснодарском крае.">
 <meta property="og:title" content="Кладовест — Школа родной Веры">
 <meta property="og:description" content="Пространство древних знаний, духовного просвещения и познания Родной Веры.">
-<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image" content="https://kladovest.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://kladovest.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0A1230">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="/assets/hero-banner-1280.webp" imagesrcset="/assets/hero-banner-1280.webp 1280w, /assets/hero-banner.webp 2048w" imagesizes="100vw" media="(min-width:701px)">
-<link rel="preload" as="image" href="/assets/hero-square.webp" media="(max-width:700px)">
+<script>
+  // Раздел выбирается до первой отрисовки, чтобы на /baza не мелькала и не грузилась школа
+  if (/^\/baza/.test(location.pathname) || /[?&]s=baza/.test(location.search) || location.hash === '#baza') document.documentElement.setAttribute('data-section', 'base');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Forum&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,6 +119,13 @@ header.top.open .burger span:nth-child(3){transform:translateY(-6.8px) rotate(-4
   .menu a::after{display:none}
 }
 @media (max-width:660px){html{scroll-padding-top:128px}}
+@media (max-width:400px){
+  header.top .switch button .full{display:none}
+  header.top .brand b{font-size:20px}
+  header.top .brand img{width:32px;height:32px}
+  header.top .top-act .btn.small{padding:9px 13px;font-size:13.5px}
+  header.top .burger{width:38px;height:38px}
+}
 @media (max-width:660px){
   .top-in{height:auto;flex-wrap:wrap;padding:10px 0;gap:10px}
   .brand b{font-size:22px}
@@ -173,7 +184,8 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .motto{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(22px,2.4vw,28px);color:var(--accent)}
 
 /* Темы */
-.topics-sec{background:linear-gradient(rgba(243,232,208,.9),rgba(243,232,208,.95)),url('/assets/school/book-star.webp') center/cover no-repeat}
+.topics-sec{background:linear-gradient(rgba(243,232,208,.9),rgba(243,232,208,.95)),var(--bg-2)}
+.topics-sec.bg-ready{background:linear-gradient(rgba(243,232,208,.9),rgba(243,232,208,.95)),url('/assets/school/book-star.webp') center/cover no-repeat}
 .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
 @media (max-width:1000px){.topics{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.topics{grid-template-columns:1fr}}
@@ -185,7 +197,8 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .topic p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
 
 /* Лозунг */
-.slogan{position:relative;min-height:min(80vh,680px);display:flex;align-items:center;background:url('/assets/school/harmony.webp') 30% center/cover no-repeat;overflow:hidden}
+.slogan{position:relative;min-height:min(80vh,680px);display:flex;align-items:center;background:#E9DCC0 30% center/cover no-repeat;overflow:hidden}
+.slogan.bg-ready{background-image:url('/assets/school/harmony.webp')}
 .slogan::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,222,0) 30%,rgba(255,246,222,.55) 58%,rgba(255,246,222,.72) 100%)}
 .slogan .slogan-in{position:relative;padding:80px 0;display:flex;justify-content:flex-end}
 .slogan .txt{width:min(620px,58%);text-align:center}
@@ -213,7 +226,8 @@ html[data-section="school"] #school, html[data-section="base"] #base{display:blo
 .dir p{margin:0;color:var(--muted);font-size:16px}
 
 /* Мероприятия */
-.events-sec{background:url('/assets/school/circle.webp') center 35%/cover no-repeat,var(--night)}
+.events-sec{background:var(--night) center 35%/cover no-repeat}
+.events-sec.bg-ready{background-image:url('/assets/school/circle.webp')}
 .events-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,38,.5) 0%,rgba(7,13,38,.78) 45%,rgba(7,13,38,.94) 80%,var(--night))}
 .events-sec .wrap{position:relative}
 .events{display:grid;gap:18px;margin-top:48px}
@@ -282,7 +296,7 @@ dialog.lightbox .cnt{position:fixed;left:50%;top:22px;transform:translateX(-50%)
 .product:hover{transform:translateY(-5px);box-shadow:0 24px 40px -26px rgba(60,35,5,.5)}
 .product .ph{all:unset;display:block;aspect-ratio:1/1;background:var(--night) center/cover;cursor:zoom-in;position:relative}
 .product .ph.empty{cursor:default;background:radial-gradient(circle at 50% 45%,rgba(217,164,65,.25),transparent 60%),var(--night)}
-.product .ph.empty::after{content:"";position:absolute;inset:30%;background:url('/assets/logo-round.webp') center/contain no-repeat;border-radius:50%;opacity:.9}
+.product .ph.empty::after{content:"";position:absolute;inset:30%;background:url('/assets/logo-round-s.webp') center/contain no-repeat;border-radius:50%;opacity:.9}
 .product .ph .count{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12.5px;font-weight:600}
 .product .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .product h3{margin:0;font-size:24px}
@@ -323,7 +337,8 @@ html[data-section="base"] .review::before{color:var(--accent)}
 /* Переходы между разделами */
 .bridge{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:clamp(32px,5vw,56px);border-radius:30px;color:#fff;overflow:hidden;background:linear-gradient(120deg,#2F4424,#5D7A45 60%,#8C9A63)}
 .bridge::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:1.5px solid rgba(255,255,255,.18);transform:rotate(45deg)}
-.bridge:not(.to-school){background:linear-gradient(110deg,rgba(26,40,18,.94) 0%,rgba(40,60,30,.82) 50%,rgba(40,60,30,.35) 100%),url('/assets/school/idol.webp') center 30%/cover no-repeat}
+.bridge:not(.to-school){background:linear-gradient(110deg,#1A2812 0%,#28401E 50%,#3A5530 100%)}
+.bridge.bg-ready:not(.to-school){background:linear-gradient(110deg,rgba(26,40,18,.94) 0%,rgba(40,60,30,.82) 50%,rgba(40,60,30,.35) 100%),url('/assets/school/idol.webp') center 30%/cover no-repeat}
 .bridge:not(.to-school)::after{display:none}
 .bridge.to-school{background:linear-gradient(120deg,var(--night),var(--night-3))}
 .bridge.to-school::after{border-color:rgba(245,217,140,.25)}
@@ -426,6 +441,11 @@ footer a:hover{text-decoration:underline}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Видимый фокус для навигации с клавиатуры */
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+html[data-section="base"] :focus-visible{outline-color:var(--accent)}
+.c-slide:focus-visible,.album .shots button:focus-visible,.product .ph:focus-visible,.c-dots button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.c-slide:focus-visible{opacity:1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -439,8 +459,8 @@ footer a:hover{text-decoration:underline}
     </a>
     <div class="switch" role="group" aria-label="Раздел сайта">
       <span class="pill" aria-hidden="true"></span>
-      <button type="button" data-go="school" aria-pressed="true">Школа «Кладовест»</button>
-      <button type="button" data-go="base" aria-pressed="false">Усадьба «Белый Яр»</button>
+      <button type="button" data-go="school" aria-pressed="true">Школа<span class="full"> «Кладовест»</span></button>
+      <button type="button" data-go="base" aria-pressed="false">Усадьба<span class="full"> «Белый Яр»</span></button>
     </div>
     <div class="top-act">
       <a class="btn small" href="#svyaz">Связаться</a>
@@ -457,7 +477,7 @@ footer a:hover{text-decoration:underline}
       <h1 class="sr">Кладовест — Школа родной Веры</h1>
       <picture>
         <source media="(max-width:700px)" srcset="/assets/hero-square.webp">
-        <img src="/assets/hero-banner-1280.webp" srcset="/assets/hero-banner-1280.webp 1280w, /assets/hero-banner.webp 2048w" sizes="100vw" width="2048" height="768" alt="Кладовест — Школа родной Веры: древо с золотой звездой под северным сиянием" fetchpriority="high">
+        <img src="/assets/hero-banner-1280.webp" srcset="/assets/hero-banner-1280.webp 1280w, /assets/hero-banner.webp 2048w" sizes="100vw" width="2048" height="768" alt="Кладовест — Школа родной Веры: древо с золотой звездой под северным сиянием" fetchpriority="high" loading="lazy">
       </picture>
     </section>
     <section class="hero-band dark">
@@ -480,7 +500,7 @@ footer a:hover{text-decoration:underline}
       <div class="wrap about-grid">
         <div class="frame reveal">
           <img src="/assets/elder.webp" width="820" height="820" loading="lazy" alt="Наставник рассказывает детям о мудрости Предков на берегу реки">
-          <div class="seal"><img src="/assets/logo-round.webp" alt="" width="84" height="84"></div>
+          <div class="seal"><img src="/assets/logo-round-s.webp" alt="" width="84" height="84" loading="lazy"></div>
         </div>
         <div class="reveal">
           <div class="eyebrow">О нас</div>
@@ -731,7 +751,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="foot">
       <div>
-        <img class="logo-f" src="/assets/hero-square.webp" alt="Кладовест — Школа родной веры" width="180" height="180" loading="lazy">
+        <img class="logo-f" src="/assets/logo-footer.webp" alt="Кладовест — Школа родной веры" width="180" height="180" loading="lazy">
         <p style="opacity:.75;margin:0;max-width:340px">Школа родной Веры «Кладовест» и усадьба «Белый Яр» — пространство развития и отдыха.</p>
       </div>
       <div>
@@ -816,6 +836,9 @@ footer a:hover{text-decoration:underline}
   var spyRaf = null;
   window.addEventListener('scroll', function () { if (!spyRaf) spyRaf = requestAnimationFrame(function () { spyRaf = null; spy(); }); }, { passive: true });
   function closeMenu() { $('header.top').classList.remove('open'); $('.burger').setAttribute('aria-expanded', 'false'); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('header.top').classList.contains('open')) { closeMenu(); $('.burger').focus(); }
+  });
   $('.burger').addEventListener('click', function () {
     var open = $('header.top').classList.toggle('open');
     this.setAttribute('aria-expanded', String(open));
@@ -839,6 +862,7 @@ footer a:hover{text-decoration:underline}
     movePill();
     observeReveal();
     if (name === 'base') startSlides(); else stopSlides();
+    if (typeof watchBg === 'function') watchBg();
   }
 
   document.addEventListener('click', function (e) {
@@ -861,7 +885,11 @@ footer a:hover{text-decoration:underline}
     var rest = MONTHS[d.getMonth()];
     if (ev.dateEnd) {
       var e = new Date(ev.dateEnd + 'T00:00:00');
-      if (!isNaN(e)) return { day: d.getDate() + '–' + e.getDate(), rest: e.getMonth() === d.getMonth() ? rest : rest + ' – ' + MONTHS[e.getMonth()] };
+      // Дата окончания учитывается, только если она позже начала
+      if (!isNaN(e) && e > d) {
+        if (e.getMonth() === d.getMonth() && e.getFullYear() === d.getFullYear()) return { day: d.getDate() + '–' + e.getDate(), rest: rest };
+        return { day: String(d.getDate()), rest: rest + ' — ' + e.getDate() + ' ' + MONTHS[e.getMonth()] };
+      }
     }
     return { day: String(d.getDate()), rest: rest };
   }
@@ -869,8 +897,8 @@ footer a:hover{text-decoration:underline}
   function upcomingEvents() {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     return (C.events || []).filter(function (ev) {
-      if (ev.published === false) return false;
-      var end = ev.dateEnd || ev.date;
+      if (!ev || !ev.title || ev.published === false) return false;
+      var end = ev.dateEnd && ev.dateEnd > (ev.date || '') ? ev.dateEnd : ev.date;
       if (!end) return true;
       var d = new Date(end + 'T00:00:00');
       return isNaN(d) || d >= today;
@@ -924,6 +952,9 @@ footer a:hover{text-decoration:underline}
     $('#directions').innerHTML = (C.school.directions || []).map(function (d, i) {
       return '<div class="dir reveal"><div class="num gold-text">' + pad(i) + '</div><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div>';
     }).join('');
+    $('#s-topics').hidden = !(C.school.topics || []).length;
+    $('#s-directions').hidden = !(C.school.directions || []).length;
+    $('#b-purposes').hidden = !(C.base.purposes || []).length;
     $('#purposes').innerHTML = (C.base.purposes || []).map(function (d, i) {
       return '<div class="card reveal"><div class="num">' + pad(i) + '</div><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div>';
     }).join('');
@@ -1072,7 +1103,7 @@ footer a:hover{text-decoration:underline}
     ALBUMS.sc = items;
     $('#cTrack').innerHTML = items.map(function (p, i) {
       return '<button class="c-slide' + (i === 0 ? ' on' : '') + '" type="button" data-album="sc" data-i="' + i + '" aria-label="Фото ' + (i + 1) + ' из ' + items.length + '">' +
-        '<img src="' + esc(p.url) + '" alt="' + esc(p.caption || 'Фотография') + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+        '<img src="' + esc(p.url) + '" alt="' + esc(p.caption || 'Фотография') + '" loading="lazy">' +
         (p.caption ? '<span class="cap">' + esc(p.caption) + '</span>' : '') + '</button>';
     }).join('');
     $('#cDots').innerHTML = items.length > 1 ? items.map(function (p, i) { return '<button type="button" data-dot="' + i + '" aria-label="К фото ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : '') + '></button>'; }).join('') : '';
@@ -1172,6 +1203,21 @@ footer a:hover{text-decoration:underline}
     $$('.reveal:not(.in)').forEach(function (el, i) {
       el.style.transitionDelay = (el.parentElement && el.parentElement.matches('.topics,.dirs,.cards,.events') ? (i % 4) * 80 : 0) + 'ms';
       if (io) io.observe(el); else el.classList.add('in');
+    });
+  }
+
+  /* ---------- Фоновые картинки грузятся при приближении к блоку ---------- */
+  var bio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      // скрытые блоки (другой раздел) не считаются: у них нулевой размер
+      if (en.isIntersecting && en.target.offsetParent) { en.target.classList.add('bg-ready'); bio.unobserve(en.target); }
+    });
+  }, { rootMargin: '800px 0px' }) : null;
+  function watchBg() {
+    $$('.slogan, .events-sec, .topics-sec, .bridge').forEach(function (e) {
+      if (e.classList.contains('bg-ready')) return;
+      if (!bio) { e.classList.add('bg-ready'); return; }
+      bio.unobserve(e); bio.observe(e);       // повторная проверка после смены раздела
     });
   }
 
