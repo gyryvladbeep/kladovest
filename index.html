@@ -537,8 +537,8 @@ footer a:hover{text-decoration:underline}
       <div class="wrap">
         <div class="center reveal">
           <div class="orn"><i></i></div>
-          <h2>Ближайшие мероприятия</h2>
-          <p class="lead">Праздники, ретриты, погружения и вебинары</p>
+          <h2 data-bind="school.eventsTitle"></h2>
+          <p class="lead" data-bind="school.eventsText"></p>
         </div>
         <div class="events" id="events"></div>
       </div>
@@ -659,7 +659,7 @@ footer a:hover{text-decoration:underline}
       <div class="wrap">
         <div class="center reveal">
           <div class="orn"><i></i></div>
-          <h2>Зачем приезжают</h2>
+          <h2 data-bind="base.purposesTitle"></h2>
         </div>
         <div class="cards" id="purposes"></div>
       </div>
@@ -669,7 +669,7 @@ footer a:hover{text-decoration:underline}
       <div class="wrap">
         <div class="center reveal">
           <div class="orn"><i></i></div>
-          <h2>Фотографии</h2>
+          <h2 data-bind="base.galleryTitle"></h2>
         </div>
         <div class="gallery" id="baseGallery"></div>
       </div>
@@ -689,9 +689,9 @@ footer a:hover{text-decoration:underline}
       <div class="wrap grid-2">
         <div class="reveal">
           <div class="eyebrow">Как добраться</div>
-          <h2>Дорога к нам</h2>
+          <h2 data-bind="base.routeTitle"></h2>
           <p class="lead" data-bind="base.address"></p>
-          <div class="route"><b>Последний участок пути</b><span data-bind="base.route"></span></div>
+          <div class="route"><b data-bind="base.routeLabel"></b><span data-bind="base.route"></span></div>
           <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Открыть в Яндекс Картах <span class="arr"></span></a>
         </div>
         <div class="map reveal" id="mapBox"></div>
@@ -704,7 +704,7 @@ footer a:hover{text-decoration:underline}
           <div>
             <div class="eyebrow" style="color:var(--gold-l)">Школа родной Веры</div>
             <h2 class="gold-text">Кладовест</h2>
-            <p>Праздники, обучение, ретриты и вебинары, которые проходят в усадьбе и онлайн.</p>
+            <p data-bind="base.bridgeText"></p>
           </div>
           <a class="btn" href="/" data-go="school" data-anchor="s-events">Мероприятия школы <span class="arr"></span></a>
         </div>
@@ -718,8 +718,8 @@ footer a:hover{text-decoration:underline}
       <div class="contact-card reveal">
         <div class="contact-intro">
           <div class="orn left"><i></i></div>
-          <h2>Связаться с нами</h2>
-          <p class="lead">Напишите нам в Telegram или ВКонтакте — расскажем о мероприятиях, обучении и проживании в усадьбе, ответим на вопросы.</p>
+          <h2 data-bind="contacts.title"></h2>
+          <p class="lead" data-bind="contacts.text"></p>
         </div>
         <div class="links-list" id="contactLinks"></div>
       </div>

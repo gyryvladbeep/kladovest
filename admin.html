@@ -67,6 +67,14 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
 .lead dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:8px 0 0}
 .lead dt{color:var(--muted);font-size:14px}
 .lead dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.mentor-row{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+@media (max-width:700px){.mentor-row{grid-template-columns:1fr}}
+.mentor-ph{display:grid;gap:8px;justify-items:start}
+.mentor-ph img{width:180px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.notice{max-width:1100px;margin:16px auto 0;padding:14px 18px;border-radius:12px;font-size:15px;line-height:1.5}
+.notice.err{background:#FBE4DF;color:#7A2412;border:1px solid #EBB9AC}
+.notice.warn{background:#FFF3D6;color:#7A5312;border:1px solid #EFD49A}
+.notice b{display:block;margin-bottom:2px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2E2412;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:100;max-width:90vw}
 </style>
 </head>
@@ -104,8 +112,10 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       <button data-tab="base">Усадьба</button>
       <button data-tab="photos">Фотографии</button>
       <button data-tab="contacts">Контакты</button>
+      <button data-tab="service">Резервная копия</button>
     </nav>
   </header>
+  <div id="notices" style="padding:0 20px"></div>
   <main id="main"></main>
 </div>
 
@@ -177,12 +187,27 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
       .then(function () {
         $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
         draw();
+        checkStatus();
       });
+  }
+
+  /* ---------- Проверка хранилищ ---------- */
+  var storage = { redis: true, blob: true };
+  function checkStatus() {
+    api('/api/status').then(function (st) {
+      storage = st;
+      var n = [];
+      if (!st.redis) n.push('<div class="notice err"><b>Изменения сейчас не сохранятся.</b>База данных сайта не подключена. Обратитесь к разработчику сайта.</div>');
+      if (!st.blob) n.push('<div class="notice warn"><b>Загрузка фото не работает.</b>Хранилище фотографий не подключено. Тексты при этом сохраняются. Обратитесь к разработчику сайта.</div>');
+      if (!st.secret) n.push('<div class="notice warn"><b>Не задан ADMIN_SECRET.</b>Вход работает, но для надёжности разработчику стоит его задать.</div>');
+      $('#notices').innerHTML = n.join('');
+    }).catch(function () { /* без статуса работаем как обычно */ });
   }
 
   /* ---------- Сохранение ---------- */
   $('#saveBtn').addEventListener('click', function () {
     var btn = this, s = $('#status');
+    if (storage && storage.redis === false) { s.textContent = 'Не сохранилось: база данных не подключена'; s.className = 'status err'; return; }
     btn.disabled = true; s.textContent = 'Сохраняем...'; s.className = 'status';
     api('/api/content', { method: 'PUT', body: JSON.stringify(C) })
       .then(function () { dirty = false; s.textContent = 'Сохранено. Изменения уже на сайте'; s.className = 'status ok'; })
@@ -269,8 +294,8 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
           field('Заголовок блока', 'school.carouselTitle') + photoGrid('school.carousel')) +
         box('Услуги', 'Пункт меню «Услуги». Карточки «Праздники», «Обучение» и т. д.',
           field('Заголовок блока', 'school.servicesTitle') + cardList('school.directions', 'Направление', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить направление', { title: '', text: '' })) +
-        box('О нас: кто мы', 'Карточки людей под блоком «О школе» (пункт меню «О нас»). Блок появится на сайте, когда будет добавлен хотя бы один человек. Фото: загрузите его на вкладке «Фотографии» в раздел «Для наставников» и вставьте ссылку.',
-          field('Заголовок блока', 'school.mentorsTitle') + cardList('school.mentors', 'Наставник', [['Имя', 'name'], ['Кто это (например, «Основатель школы»)', 'role'], ['О наставнике', 'text', { area: true }], ['Ссылка на фото', 'photo', { ph: 'https://...' }]], 'Добавить наставника', { name: '', role: '', text: '', photo: '' })) +
+        box('О нас: кто мы', 'Карточки людей под блоком «О школе» (пункт меню «О нас»). Блок появится на сайте, когда будет добавлен хотя бы один человек. Лучше вертикальные фото.',
+          field('Заголовок блока', 'school.mentorsTitle') + mentorsList()) +
         box('Праздники', 'Пункт меню «Праздники». Праздники годового круга; конкретные даты встреч добавляйте на вкладке «Мероприятия».',
           field('Заголовок блока', 'school.holidaysTitle') + field('Текст под заголовком', 'school.holidaysText', { area: true }) +
           cardList('school.holidays', 'Праздник', [['Когда (например, «Летнее солнцестояние»)', 'season'], ['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить праздник', { season: '', title: '', text: '' })) +
@@ -287,7 +312,9 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         box('Отзывы', 'Пункт меню «Отзывы». Публикуйте только настоящие отзывы и с согласия авторов. Для каждого отзыва выберите, где его показывать. Пример можно удалить.',
           field('Заголовок блока', 'reviewsTitle') + reviewsList()) + '</div>';
     } else if (tab === 'events') {
-      m.innerHTML = '<div class="panel">' + box('Мероприятия',
+      m.innerHTML = '<div class="panel">' +
+        box('Заголовок блока', '', '<div class="row">' + field('Заголовок', 'school.eventsTitle') + field('Текст под заголовком', 'school.eventsText') + '</div>') +
+        box('Мероприятия',
         'Прошедшие мероприятия скрываются с сайта автоматически на следующий день после окончания. Снимите галочку «Показывать», чтобы временно скрыть мероприятие. Пример можно удалить.',
         eventsList()) + '</div>';
     } else if (tab === 'base') {
@@ -304,20 +331,56 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
         box('Пространство усадьбы', 'Зал, баня, беседки, поляна и другие места.',
           field('Заголовок блока', 'base.spacesTitle') + albumList('base.spaces', 'Место', 'Добавить место')) +
         box('Сезон и стоимость', '', field('Сезон', 'base.season', { area: true }) + field('Стоимость', 'base.prices', { area: true })) +
-        box('Зачем приезжают', '', cardList('base.purposes', 'Пункт', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить пункт', { title: '', text: '' })) +
+        box('Зачем приезжают', '', field('Заголовок блока', 'base.purposesTitle') + cardList('base.purposes', 'Пункт', [['Название', 'title'], ['Описание', 'text', { area: true }]], 'Добавить пункт', { title: '', text: '' })) +
         box('Как добраться', '',
+          '<div class="row">' + field('Заголовок блока', 'base.routeTitle') + field('Подпись над описанием пути', 'base.routeLabel') + '</div>' +
           field('Адрес', 'base.address') + field('Как проехать последний участок', 'base.route', { area: true }) +
           field('Что искать на карте', 'base.mapQuery', { hint: 'Этот текст подставляется в поиск Яндекс Карт. Можно вписать координаты, например 44.84, 38.56' })) +
+        box('Переход к школе', 'Тёмный блок внизу раздела усадьбы.', field('Текст', 'base.bridgeText', { area: true })) +
         '</div>';
     } else if (tab === 'photos') {
-      C.photos = C.photos || {};
-      C.photos.mentors = C.photos.mentors || [];
       m.innerHTML = '<div class="panel">' +
-        photoList('base.gallery', 'Общая галерея усадьбы', 'Показывается внизу раздела усадьбы. Фото домиков и пространств меняются на вкладке «Усадьба». Порядок меняйте стрелками.') +
-        photoList('photos.mentors', 'Для наставников', 'Загрузите фото, нажмите на него правой кнопкой и выберите «Копировать адрес изображения», затем вставьте ссылку в карточку наставника.') +
+        box('Общая галерея усадьбы', 'Показывается внизу раздела усадьбы. Фото домиков и пространств меняются на вкладке «Усадьба», карусель школы — на вкладке «Школа». Порядок меняйте стрелками.',
+          field('Заголовок блока', 'base.galleryTitle') + photoGrid('base.gallery')) +
         '</div>';
+    } else if (tab === 'service') {
+      m.innerHTML = '<div class="panel">' +
+        box('Скачать копию сайта', 'Сохраняет все тексты, карточки и ссылки на фото в один файл на ваш компьютер. Делайте копию перед крупными изменениями.',
+          '<div><button class="btn" type="button" id="exportBtn">Скачать копию</button></div>') +
+        box('Восстановить из копии', 'Загружает ранее скачанный файл. После загрузки проверьте сайт и нажмите «Сохранить».',
+          '<div><label class="btn ghost upload">Выбрать файл копии<input type="file" accept="application/json,.json" id="importInput"></label></div>') +
+        box('Вернуть исходные тексты', 'Возвращает все тексты, карточки и фото к тому виду, каким сайт был при запуске. Ваши мероприятия, товары и отзывы при этом пропадут, поэтому сначала скачайте копию. Изменения вступят в силу после нажатия «Сохранить».',
+          '<div><button class="btn danger" type="button" id="resetBtn">Вернуть исходные тексты</button></div>') +
+        '</div>';
+      $('#exportBtn').onclick = function () {
+        var blob = new Blob([JSON.stringify(C, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kladovest-kopiya-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      };
+      $('#importInput').onchange = function () {
+        var f = this.files && this.files[0]; if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var data = JSON.parse(rd.result);
+            if (!data || !data.school || !data.base) throw new Error();
+            if (!window.confirm('Заменить всё содержимое сайта данными из файла? Изменения вступят в силу после «Сохранить».')) return;
+            C = data; markDirty(); toast('Копия загружена. Проверьте и нажмите «Сохранить»');
+          } catch (e) { toast('Это не файл копии сайта'); }
+        };
+        rd.readAsText(f);
+      };
+      $('#resetBtn').onclick = function () {
+        if (!window.confirm('Вернуть все тексты и фото к исходному виду? Ваши мероприятия, товары и отзывы пропадут.')) return;
+        if (!window.confirm('Точно? Отменить это можно только загрузкой скачанной копии.')) return;
+        C = JSON.parse(JSON.stringify(window.SITE_DEFAULTS)); markDirty(); toast('Исходные тексты возвращены. Нажмите «Сохранить»');
+      };
     } else if (tab === 'contacts') {
       m.innerHTML = '<div class="panel">' +
+        box('Блок «Связаться с нами»', '', field('Заголовок', 'contacts.title') + field('Текст', 'contacts.text', { area: true })) +
         box('Контакты', 'Кнопки в блоке «Связаться с нами» и внизу сайта. Пустое поле — кнопка не показывается.',
           '<div class="row">' + field('Телефон', 'contacts.phone', { ph: '+7 ...' }) + field('Почта', 'contacts.email') + '</div>' +
           '<div class="row">' + field('Ссылка на Telegram', 'contacts.telegram') + field('Подпись к Telegram', 'contacts.telegramLabel') + '</div>' +
@@ -339,6 +402,22 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     }).join('');
     var blank = { title: '', text: '', features: '', photos: [] };
     return html + '<div><button class="btn ghost" type="button" data-add="' + list + '" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>' + esc(addLabel) + '</button></div>';
+  }
+
+  function mentorsList() {
+    var arr = C.school.mentors || (C.school.mentors = []);
+    var html = arr.map(function (m, i) {
+      var p = 'school.mentors.' + i + '.';
+      return '<div class="item"><div class="item-head"><b>' + esc(m.name || 'Новый человек') + '</b>' + itemTools('school.mentors', i, arr.length) + '</div>' +
+        '<div class="mentor-row"><div class="mentor-ph">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<span class="hint">Нет фото</span>') +
+        '<label class="btn ghost small upload">' + (m.photo ? 'Заменить фото' : 'Загрузить фото') + '<input type="file" accept="image/*" data-upload-single="' + p + 'photo"></label>' +
+        (m.photo ? '<button class="btn danger small" type="button" data-clear="' + p + 'photo">Убрать фото</button>' : '') +
+        '<span class="hint" data-progress="' + p + 'photo"></span></div><div style="display:grid;gap:10px">' +
+        field('Имя', p + 'name') + field('Кто это (например, «Основатель школы»)', p + 'role') + field('О человеке', p + 'text', { area: true }) +
+        '</div></div></div>';
+    }).join('');
+    var blank = { name: '', role: '', text: '', photo: '' };
+    return (html || '<p class="hint">Пока никого нет.</p>') + '<div><button class="btn ghost" type="button" data-add="school.mentors" data-blank=\'' + esc(JSON.stringify(blank)) + '\'>Добавить человека</button></div>';
   }
 
   function shopList() {
@@ -417,6 +496,8 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
     } else if (b.dataset.del) {
       if (!window.confirm('Удалить этот элемент?')) return;
       getPath(b.dataset.del).splice(Number(b.dataset.i), 1); markDirty(); draw();
+    } else if (b.dataset.clear) {
+      setPath(b.dataset.clear, ''); markDirty(); draw();
     } else if (b.dataset.move) {
       var a = getPath(b.dataset.move), i = Number(b.dataset.i), j = i + Number(b.dataset.d);
       if (j < 0 || j >= a.length) return;
